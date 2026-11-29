@@ -54,11 +54,10 @@ h1 em,h2 em{font-style:normal;font-weight:700;color:var(--red)}
 footer{padding:80px 22px calc(40px + var(--safe-b));text-align:center}
 footer h2{margin:0 auto;max-width:12em}
 footer small{display:block;margin-top:40px;color:#5c5f66;font-size:12px}
-@media (prefers-reduced-motion:no-preference){
   .js .ch{height:calc(100svh + var(--len,3) * 90svh)}
   .js .pin{position:sticky;top:0}
-}
-@media (prefers-reduced-motion:reduce),(scripting:none){.beat{position:relative;left:0;right:0;bottom:0;opacity:1;transform:none;margin-top:28px}.copy{position:relative;padding-top:60svh}}
+.tstop{position:absolute;left:0;width:1px;height:1px;pointer-events:none}
+@media (scripting:none){.beat{position:relative;left:0;right:0;bottom:0;opacity:1;transform:none;margin-top:28px}.copy{position:relative;padding-top:60svh}}
 @media (max-width:899px){.nav nav,.lap{display:none}}
 @media (max-width:899px) and (max-height:600px){.beat p{display:none}}
 @media (min-width:900px){
@@ -78,8 +77,8 @@ footer small{display:block;margin-top:40px;color:#5c5f66;font-size:12px}
 <header class="nav"><a class="logo" href="#top">APEX<i></i></a><nav><a href="#c1">Machine</a><a href="#c2">Race</a><a href="#c3">Circuit</a></nav></header>
 <aside class="lap" aria-hidden="true"><span>01<b></b></span><span>02<b></b></span><span>03<b></b></span></aside>
 
-<section class="ch" id="c1" style="--len:3" data-film="1" data-n="121" data-nd="181" data-tour="1800">
-  <div class="pin">
+<section class="ch" id="c1" style="--len:3" data-film="1" data-n="121" data-nd="181" data-tour="1200">
+  <i class="tstop" style="top:calc(0.125 * (100% - 100svh))" data-tour="1500"></i><i class="tstop" style="top:calc(0.375 * (100% - 100svh))" data-tour="1500"></i><i class="tstop" style="top:calc(0.625 * (100% - 100svh))" data-tour="1500"></i><i class="tstop" style="top:calc(0.875 * (100% - 100svh))" data-tour="1500"></i><div class="pin">
     <div class="film"><img alt="" src="f/1/poster-d.webp" data-m="f/1/poster-m.webp"><canvas></canvas></div>
     <div class="shade"></div>
     <div class="copy">
@@ -92,8 +91,8 @@ footer small{display:block;margin-top:40px;color:#5c5f66;font-size:12px}
   </div>
 </section>
 
-<section class="ch" id="c2" style="--len:3" data-film="2" data-n="121" data-nd="181" data-tour="1800">
-  <div class="pin">
+<section class="ch" id="c2" style="--len:3" data-film="2" data-n="121" data-nd="181" data-tour="1200">
+  <i class="tstop" style="top:calc(0.125 * (100% - 100svh))" data-tour="1500"></i><i class="tstop" style="top:calc(0.375 * (100% - 100svh))" data-tour="1500"></i><i class="tstop" style="top:calc(0.625 * (100% - 100svh))" data-tour="1500"></i><i class="tstop" style="top:calc(0.875 * (100% - 100svh))" data-tour="1500"></i><div class="pin">
     <div class="film"><img alt="" src="f/2/poster-d.webp" data-m="f/2/poster-m.webp"><canvas></canvas></div>
     <div class="shade"></div>
     <div class="copy">
@@ -106,8 +105,8 @@ footer small{display:block;margin-top:40px;color:#5c5f66;font-size:12px}
   </div>
 </section>
 
-<section class="ch" id="c3" style="--len:3" data-film="3" data-n="121" data-nd="181" data-tour="1800">
-  <div class="pin">
+<section class="ch" id="c3" style="--len:3" data-film="3" data-n="121" data-nd="181" data-tour="1200">
+  <i class="tstop" style="top:calc(0.167 * (100% - 100svh))" data-tour="1500"></i><i class="tstop" style="top:calc(0.500 * (100% - 100svh))" data-tour="1500"></i><i class="tstop" style="top:calc(0.833 * (100% - 100svh))" data-tour="1500"></i><div class="pin">
     <div class="film"><img alt="" src="f/3/poster-d.webp" data-m="f/3/poster-m.webp"><canvas></canvas></div>
     <div class="shade"></div>
     <div class="copy">
@@ -130,7 +129,6 @@ footer small{display:block;margin-top:40px;color:#5c5f66;font-size:12px}
 <script>
 (function(){'use strict';
 var W=window,D=document;
-if(W.matchMedia('(prefers-reduced-motion: reduce)').matches&&!(W.HX&&HX.embed)){if(W.HX&&HX.ready)HX.ready();return;}
 var portrait=W.matchMedia('(max-width: 899px) and (orientation: portrait)').matches;
 var conn=navigator.connection||{},lean=!!conn.saveData,canBmp=!!W.createImageBitmap;
 var laps=[].slice.call(D.querySelectorAll('.lap b'));

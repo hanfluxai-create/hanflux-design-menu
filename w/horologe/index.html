@@ -54,11 +54,10 @@ h1 em,h2 em{font-style:normal;font-weight:700;color:var(--acc)}
 footer{padding:80px 22px calc(40px + var(--safe-b));text-align:center}
 footer h2{margin:0 auto;max-width:12em}
 footer small{display:block;margin-top:40px;color:#5c5f66;font-size:12px}
-@media (prefers-reduced-motion:no-preference){
   .js .ch{height:calc(100svh + var(--len,3) * 90svh)}
   .js .pin{position:sticky;top:0}
-}
-@media (prefers-reduced-motion:reduce),(scripting:none){.beat{position:relative;left:0;right:0;bottom:0;opacity:1;transform:none;margin-top:28px}.copy{position:relative;padding-top:60svh}}
+.tstop{position:absolute;left:0;width:1px;height:1px;pointer-events:none}
+@media (scripting:none){.beat{position:relative;left:0;right:0;bottom:0;opacity:1;transform:none;margin-top:28px}.copy{position:relative;padding-top:60svh}}
 @media (max-width:899px){.nav nav,.lap{display:none}}
 @media (max-width:899px) and (max-height:600px){.beat p{display:none}}
 @media (min-width:900px){
@@ -77,24 +76,24 @@ footer small{display:block;margin-top:40px;color:#5c5f66;font-size:12px}
 <body>
 <header class="nav"><a class="logo" href="#top">HOROLOGE<i></i></a><nav><a href="#c1">Movement</a><a href="#c2">Atelier</a><a href="#c3">Geneva</a></nav></header>
 <aside class="lap" aria-hidden="true"><span>01<b></b></span><span>02<b></b></span><span>03<b></b></span></aside>
-<section class="ch" id="c1" style="--len:3" data-film="1" data-n="121" data-nd="181" data-tour="1800">
-  <div class="pin">
+<section class="ch" id="c1" style="--len:3" data-film="1" data-n="121" data-nd="181" data-tour="1200">
+  <i class="tstop" style="top:calc(0.125 * (100% - 100svh))" data-tour="1500"></i><i class="tstop" style="top:calc(0.375 * (100% - 100svh))" data-tour="1500"></i><i class="tstop" style="top:calc(0.625 * (100% - 100svh))" data-tour="1500"></i><i class="tstop" style="top:calc(0.875 * (100% - 100svh))" data-tour="1500"></i><div class="pin">
     <div class="film"><img alt="" src="f/1/poster-d.webp" data-m="f/1/poster-m.webp"><canvas></canvas></div>
     <div class="shade"></div>
     <div class="copy"><div class="beat"><div class="k">Chapter one · The movement</div><h1>Time,<br>made <em>visible.</em></h1><p>A skeleton tourbillon in black velvet. Every bridge cut, bevelled and polished by hand.</p></div><div class="beat"><div class="k">Calibre H-01</div><h2>Seventy hours<br>of <em>reserve.</em></h2></div><div class="beat"><div class="k">Tourbillon</div><div class="num">60<small>S PER TURN</small></div><p>A cage that spins once a minute to cancel the pull of gravity.</p></div><div class="beat"><div class="k">The piece</div><h2>Worn for<br><em>generations.</em></h2></div></div>
     <div class="rail"><i></i></div>
   </div>
 </section>
-<section class="ch" id="c2" style="--len:3" data-film="2" data-n="121" data-nd="181" data-tour="1800">
-  <div class="pin">
+<section class="ch" id="c2" style="--len:3" data-film="2" data-n="121" data-nd="181" data-tour="1200">
+  <i class="tstop" style="top:calc(0.125 * (100% - 100svh))" data-tour="1500"></i><i class="tstop" style="top:calc(0.375 * (100% - 100svh))" data-tour="1500"></i><i class="tstop" style="top:calc(0.625 * (100% - 100svh))" data-tour="1500"></i><i class="tstop" style="top:calc(0.875 * (100% - 100svh))" data-tour="1500"></i><div class="pin">
     <div class="film"><img alt="" src="f/2/poster-d.webp" data-m="f/2/poster-m.webp"><canvas></canvas></div>
     <div class="shade"></div>
     <div class="copy"><div class="beat"><div class="k">Chapter two · Atelier</div><h2>Poured in<br><em>gold.</em></h2><p>Each case begins as molten 18 carat gold, cast in our Geneva atelier.</p></div><div class="beat"><div class="k">Hand engraving</div><h2>Sparks<br>from <em>steel.</em></h2><p>Patterns cut by eye and by hand, never by machine.</p></div><div class="beat"><div class="k">Hours per case</div><div class="num">400<small>HOURS</small></div></div><div class="beat"><div class="k">One master</div><h2>One watch.<br><em>One signature.</em></h2></div></div>
     <div class="rail"><i></i></div>
   </div>
 </section>
-<section class="ch" id="c3" style="--len:3" data-film="3" data-n="121" data-nd="181" data-tour="1800">
-  <div class="pin">
+<section class="ch" id="c3" style="--len:3" data-film="3" data-n="121" data-nd="181" data-tour="1200">
+  <i class="tstop" style="top:calc(0.167 * (100% - 100svh))" data-tour="1500"></i><i class="tstop" style="top:calc(0.500 * (100% - 100svh))" data-tour="1500"></i><i class="tstop" style="top:calc(0.833 * (100% - 100svh))" data-tour="1500"></i><div class="pin">
     <div class="film"><img alt="" src="f/3/poster-d.webp" data-m="f/3/poster-m.webp"><canvas></canvas></div>
     <div class="shade"></div>
     <div class="copy"><div class="beat"><div class="k">Chapter three · Geneva</div><h2>From the<br>wrist to the <em>stars.</em></h2><p>Above the lake, the city and the clouds, the same quiet precision.</p></div><div class="beat"><div class="k">Since 1891</div><h2>Five generations<br>of <em>watchmakers.</em></h2></div><div class="beat"><div class="k">Private viewing</div><h2>Visit the<br><em>maison.</em></h2><a class="btn" href="#visit"><i></i>Book a private viewing</a></div></div>
@@ -106,7 +105,6 @@ footer small{display:block;margin-top:40px;color:#5c5f66;font-size:12px}
 <script>
 (function(){'use strict';
 var W=window,D=document;
-if(W.matchMedia('(prefers-reduced-motion: reduce)').matches&&!(W.HX&&HX.embed)){if(W.HX&&HX.ready)HX.ready();return;}
 var portrait=W.matchMedia('(max-width: 899px) and (orientation: portrait)').matches;
 var conn=navigator.connection||{},lean=!!conn.saveData,canBmp=!!W.createImageBitmap;
 var laps=[].slice.call(D.querySelectorAll('.lap b'));
