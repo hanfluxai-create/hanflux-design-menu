@@ -38,6 +38,10 @@
    "name": "Cinematic Film",
    "tier": "flagship"
   },
+  "horologe": {
+   "name": "Gold Movement",
+   "tier": "flagship"
+  },
   "particles": {
    "name": "Particle Field",
    "tier": "flagship"

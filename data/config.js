@@ -113,7 +113,7 @@ window.HX_CONFIG = {
 
   // Business types for the "find a design for your business" filters.
   biz: [
-    { id: 'shops', label: 'Shops and brands', slugs: ['apex', 'gold', 'liquid', 'brutal', 'editorial', 'halftone', 'comic', 'holo'] },
+    { id: 'shops', label: 'Shops and brands', slugs: ['apex', 'horologe', 'gold', 'liquid', 'brutal', 'editorial', 'halftone', 'comic', 'holo'] },
     { id: 'food', label: 'Food and cafés', slugs: ['comic', 'halftone', 'neon', 'pixel', 'brutal'] },
     { id: 'health', label: 'Salons, clinics, wellness', slugs: ['silk', 'glass', 'mesh', 'swiss'] },
     { id: 'property', label: 'Real estate and builders', slugs: ['estate', 'blueprint', 'wireframe'] },
