@@ -94,6 +94,12 @@ Older notes below say "website factory" and four plans; the flat price above rep
 - Remove a design: its `sites.js` line, `w/<slug>/`, `websites/<slug>/`, `posters/<slug>*`, and every mention in `biz` and `GAL`; build, sweep, push.
 - Link preview image: `python3 tools/og.py <laptop slug> <phone slug> <phone slug> 0` writes `assets/hx/og.png` (now `estate gold silk`). WhatsApp caches previews per link, so a new image shows on newly shared links.
 
+## 8a. Every design change: preview and auto-scroll must work (owner's rule, 29 Nov 2026)
+
+These are essential. Before replying "done" on ANY design added or changed:
+- Shared files use the `/factory/` prefix: `/factory/shared/hx-embed.js`, `/factory/vendor/...`. A bare `/shared/...` works locally (no prefix there) but 404s live, which kills the preview and the tour. `grep -rn '"/\(shared\|vendor\)/' w/<slug>/` must print nothing.
+- After the push, check LIVE (not local): open `https://hanflux.ai/factory/w/<slug>/?embed=1&tour=1&v=d&lite=1` and `&v=m`: no 404s, `typeof HX === 'object'`, `HX.ready()` fired, and `scrollY` keeps growing over about 10 s (the auto tour). Then open `https://hanflux.ai/factory/websites/<slug>/` and look at the screenshot: the live preview shows the site and moves.
+
 ## 8b. Film designs (scroll-driven Higgsfield footage, e.g. `w/apex/`)
 
 - Follow the `higgsfield-film-website` skill and the owner's Higgs Web folder (`~/Higgs Web`).
