@@ -78,7 +78,7 @@ footer small{display:block;margin-top:40px;color:#5c5f66;font-size:12px}
 <header class="nav"><a class="logo" href="#top">APEX<i></i></a><nav><a href="#c1">Machine</a><a href="#c2">Race</a><a href="#c3">Circuit</a></nav></header>
 <aside class="lap" aria-hidden="true"><span>01<b></b></span><span>02<b></b></span><span>03<b></b></span></aside>
 
-<section class="ch" id="c1" style="--len:3" data-film="1" data-n="121" data-tour="1800">
+<section class="ch" id="c1" style="--len:3" data-film="1" data-n="121" data-nd="181" data-tour="1800">
   <div class="pin">
     <div class="film"><img alt="" src="f/1/poster-d.webp" data-m="f/1/poster-m.webp"><canvas></canvas></div>
     <div class="shade"></div>
@@ -92,7 +92,7 @@ footer small{display:block;margin-top:40px;color:#5c5f66;font-size:12px}
   </div>
 </section>
 
-<section class="ch" id="c2" style="--len:3" data-film="2" data-n="121" data-tour="1800">
+<section class="ch" id="c2" style="--len:3" data-film="2" data-n="121" data-nd="181" data-tour="1800">
   <div class="pin">
     <div class="film"><img alt="" src="f/2/poster-d.webp" data-m="f/2/poster-m.webp"><canvas></canvas></div>
     <div class="shade"></div>
@@ -106,7 +106,7 @@ footer small{display:block;margin-top:40px;color:#5c5f66;font-size:12px}
   </div>
 </section>
 
-<section class="ch" id="c3" style="--len:3" data-film="3" data-n="121" data-tour="1800">
+<section class="ch" id="c3" style="--len:3" data-film="3" data-n="121" data-nd="181" data-tour="1800">
   <div class="pin">
     <div class="film"><img alt="" src="f/3/poster-d.webp" data-m="f/3/poster-m.webp"><canvas></canvas></div>
     <div class="shade"></div>
@@ -137,7 +137,7 @@ var laps=[].slice.call(D.querySelectorAll('.lap b'));
 var chs=[].slice.call(D.querySelectorAll('.ch')).map(function(el,ci){
   var img=el.querySelector('.film img');if(portrait&&img.dataset.m)img.src=img.dataset.m;
   var cv=el.querySelector('canvas');
-  return{el:el,ci:ci,cv:cv,ctx:cv.getContext('2d',{alpha:false}),total:+el.dataset.n||0,
+  return{el:el,ci:ci,cv:cv,ctx:cv.getContext('2d',{alpha:false}),total:portrait?121:+el.dataset.nd||121,
     base:'f/'+el.dataset.film+'/'+(portrait?'m':'d')+'/f-',beats:[].slice.call(el.querySelectorAll('.beat')),
     bar:el.querySelector('.rail i'),blobs:[],bmp:{},busy:{},nBusy:0,shown:-1,pos:0,p:0,raf:0,dir:1,cur:-1,top:0,span:1,loaded:false};
 });
@@ -154,10 +154,15 @@ function pump(c){var k0=Math.round(c.pos),k;decode(c,k0);
   for(k=1;k<=AHEAD;k++){decode(c,k0+k*c.dir);if(k<=BEHIND)decode(c,k0-k*c.dir);}
   for(var key in c.bmp){if(Math.abs(key-k0)>KEEP){if(c.bmp[key].close)c.bmp[key].close();delete c.bmp[key];}}}
 function nearest(c,i){if(c.bmp[i])return i;for(var d=1;d<=KEEP;d++){if(c.bmp[i-d])return i-d;if(c.bmp[i+d])return i+d;}return -1;}
-function draw(c,i){var k=nearest(c,i);if(k<0||k===c.shown)return;var b=c.bmp[k],w=b.width||b.naturalWidth,h=b.height||b.naturalHeight;
-  if(c.cv.width!==w){c.cv.width=w;c.cv.height=h;}c.ctx.drawImage(b,0,0);c.shown=k;if(!c.cv.classList.contains('on')){c.cv.classList.add('on');if(!W.__hxr&&W.HX&&HX.ready){W.__hxr=1;HX.ready();}}}
+function draw(c,x){var i=Math.floor(x),f=x-i,k=nearest(c,i);if(k<0)return;
+  var key=k===i?(x).toFixed(2):k+'';if(key===c.shown)return;
+  var b=c.bmp[k],w=b.width||b.naturalWidth,h=b.height||b.naturalHeight,ctx=c.ctx;
+  if(c.cv.width!==w){c.cv.width=w;c.cv.height=h;}
+  ctx.globalAlpha=1;ctx.drawImage(b,0,0,w,h);
+  var n=c.bmp[i+1];if(k===i&&n&&f>.02){ctx.globalAlpha=f;ctx.drawImage(n,0,0,w,h);ctx.globalAlpha=1;}
+  c.shown=key;if(!c.cv.classList.contains('on')){c.cv.classList.add('on');if(!W.__hxr&&W.HX&&HX.ready){W.__hxr=1;HX.ready();}}}
 function settle(c){c.raf=0;var want=c.p*(c.total-1),d=want-c.pos;if(d)c.dir=d>0?1:-1;
-  c.pos=Math.abs(d)<.35?want:c.pos+d*.2;pump(c);draw(c,Math.round(c.pos));
+  c.pos=Math.abs(d)<.01?want:c.pos+d*.16;pump(c);draw(c,c.pos);
   if(c.pos!==want||c.nBusy)c.raf=requestAnimationFrame(function(){settle(c);});}
 function load(c){if(c.loaded||!c.total||!W.fetch)return;c.loaded=true;
   var order=[],seen={},steps=lean||(W.HX&&HX.lite)?[6,3,1]:[12,6,3,1];
