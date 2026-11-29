@@ -94,6 +94,15 @@ Older notes below say "website factory" and four plans; the flat price above rep
 - Remove a design: its `sites.js` line, `w/<slug>/`, `websites/<slug>/`, `posters/<slug>*`, and every mention in `biz` and `GAL`; build, sweep, push.
 - Link preview image: `python3 tools/og.py <laptop slug> <phone slug> <phone slug> 0` writes `assets/hx/og.png` (now `estate gold silk`). WhatsApp caches previews per link, so a new image shows on newly shared links.
 
+## 8b. Film designs (scroll-driven Higgsfield footage, e.g. `w/apex/`)
+
+- Follow the `higgsfield-film-website` skill and the owner's Higgs Web folder (`~/Higgs Web`).
+- Frames: laptop every 2nd source frame (about 180 per 15 s film), phone every 3rd (about 120); counts per device via `data-nd` / `data-n`.
+- Always blend between neighbouring frames on the canvas (draw floor(pos), then the next at alpha = fraction). Without it slow scrolling steps and reads as lag.
+- Gate: 4x CPU throttle at 1440x900, median frame about 16.7 ms, p95 at most 34 ms.
+- `posters.py` grabs the opening frame, which is usually black: replace `-d/-m` posters and reels with screenshots at strong mid-chapter frames, then `posters.py --top`.
+- Prompt surfaces blank (no lettering on tyres, products): generated footage can carry real brand marks.
+
 ## 9. Gotchas
 
 - `data/config.js` contains the inbox address: read and edit it with the Read and Edit tools only, never `cat` or `grep` it in Bash (a privacy hook blocks that). Exclude it from repo-wide searches (`--exclude=config.js`).
