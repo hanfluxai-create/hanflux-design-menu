@@ -108,6 +108,9 @@ These are essential. Before replying "done" on ANY design added or changed:
 - Gate: 4x CPU throttle at 1440x900, median frame about 16.7 ms, p95 at most 34 ms.
 - `posters.py` grabs the opening frame, which is usually black: replace `-d/-m` posters and reels with screenshots at strong mid-chapter frames, then `posters.py --top`.
 - Prompt surfaces blank (no lettering on tyres, products): generated footage can carry real brand marks.
+- Never add a `prefers-reduced-motion` fallback to a film page (owner's iPhone has Reduce Motion on; the fallback stacked the copy in a clipped frame and removed the scroll height, 29 Nov 2026). The film only moves when the visitor scrolls.
+- Give the tour one stop per copy beat (`<i class="tstop" style="top:calc(f * (100% - 100svh))" data-tour="1500">` inside each `.ch`), otherwise it sweeps a whole film in one glide and reads as too fast.
+- Test with `reduced_motion='reduce'` at 390x844 before pushing.
 
 ## 9. Gotchas
 
