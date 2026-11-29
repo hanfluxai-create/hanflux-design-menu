@@ -118,7 +118,7 @@ const priceNow = (t) => dual(flatNow);
 
 // ---------- home ----------
 const bizChips = C.biz.map((b) => { const n = b.slugs.filter((x) => by[x] && !isEx(by[x])).length; return `<a class="chip" role="listitem" href="/factory/websites/?biz=${b.id}">${esc(b.label)} <span>${n}</span></a>`; }).join('');
-const GAL = ['liquid', 'estate', 'glass', 'silk', 'comic', 'gold', 'deco', 'swiss', 'halftone', 'particles', 'neon', 'editorial'].filter((x) => by[x] && !isEx(by[x]));
+const GAL = ['apex', 'liquid', 'estate', 'glass', 'silk', 'comic', 'gold', 'deco', 'swiss', 'halftone', 'particles', 'neon', 'editorial'].filter((x) => by[x] && !isEx(by[x]));
 const galleryHtml = GAL.map((x, i) => { const s = by[x]; return `<a class="gcard" href="/factory/websites/${s.slug}/" style="--accent:${s.accent}" aria-label="${esc(s.name)}, a ${esc(s.industry.toLowerCase())} website, from ${esc(money(tierFrom(s.tier, 'inr'), 'inr'))}">
         ${stageHtml(s, { eager: i < 2, badge: true })}
         <span class="gc-type">${esc(s.industry)}</span>

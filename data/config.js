@@ -113,11 +113,11 @@ window.HX_CONFIG = {
 
   // Business types for the "find a design for your business" filters.
   biz: [
-    { id: 'shops', label: 'Shops and brands', slugs: ['gold', 'liquid', 'brutal', 'editorial', 'halftone', 'comic', 'holo'] },
+    { id: 'shops', label: 'Shops and brands', slugs: ['apex', 'gold', 'liquid', 'brutal', 'editorial', 'halftone', 'comic', 'holo'] },
     { id: 'food', label: 'Food and cafés', slugs: ['comic', 'halftone', 'neon', 'pixel', 'brutal'] },
     { id: 'health', label: 'Salons, clinics, wellness', slugs: ['silk', 'glass', 'mesh', 'swiss'] },
     { id: 'property', label: 'Real estate and builders', slugs: ['estate', 'blueprint', 'wireframe'] },
-    { id: 'travel', label: 'Hotels, travel, events', slugs: ['deco', 'flap', 'neon', 'vhs'] },
+    { id: 'travel', label: 'Hotels, travel, events', slugs: ['apex', 'deco', 'flap', 'neon', 'vhs'] },
     { id: 'tech', label: 'Tech and startups', slugs: ['particles', 'holo', 'iso', 'bento', 'ascii', 'clay', 'mesh'] },
     { id: 'services', label: 'Services and B2B', slugs: ['swiss', 'blueprint', 'wireframe', 'kinetic', 'bento', 'iso'] },
     { id: 'learn', label: 'Schools and coaching', slugs: ['bauhaus', 'clay'] }
