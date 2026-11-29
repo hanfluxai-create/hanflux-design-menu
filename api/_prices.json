@@ -42,6 +42,10 @@
    "name": "Gold Movement",
    "tier": "flagship"
   },
+  "aether": {
+   "name": "Launch Sequence",
+   "tier": "flagship"
+  },
   "particles": {
    "name": "Particle Field",
    "tier": "flagship"
