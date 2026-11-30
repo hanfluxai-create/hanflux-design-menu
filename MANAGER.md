@@ -104,7 +104,10 @@ These are essential. Before replying "done" on ANY design added or changed:
 
 - Follow the `higgsfield-film-website` skill and the owner's Higgs Web folder (`~/Higgs Web`).
 - Frames: laptop every 2nd source frame (about 180 per 15 s film), phone every 3rd (about 120); counts per device via `data-nd` / `data-n`.
-- Always blend between neighbouring frames on the canvas (draw floor(pos), then the next at alpha = fraction). Without it slow scrolling steps and reads as lag.
+- Always blend between neighbouring frames on the canvas (draw floor(pos), then the next at alpha = fraction). Without it slow scrolling steps and reads as lag. When scrolling stops, draw `Math.round(pos)` so the still frame is crisp (a held 50/50 blend ghosts on fast shots).
+- Higgsfield free allowance (Nov 2026): Seedance 2.5 at 720p only; 8 jobs at once across all sessions; 2 to 3.5 h queue per job.
+- Seedance paints gibberish signage on building facades despite "no lettering": zoom on buildings at full res, not just contact sheets; blur any patch on the affected frames.
+- Dark accent colours are unreadable as text on dark footage; use a lighter tint of the accent for type.
 - Gate: 4x CPU throttle at 1440x900, median frame about 16.7 ms, p95 at most 34 ms.
 - `posters.py` grabs the opening frame, which is usually black: replace `-d/-m` posters and reels with screenshots at strong mid-chapter frames, then `posters.py --top`.
 - Prompt surfaces blank (no lettering on tyres, products): generated footage can carry real brand marks.
