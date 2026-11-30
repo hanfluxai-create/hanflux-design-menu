@@ -46,6 +46,10 @@
    "name": "Launch Sequence",
    "tier": "flagship"
   },
+  "ember": {
+   "name": "Open Fire",
+   "tier": "flagship"
+  },
   "particles": {
    "name": "Particle Field",
    "tier": "flagship"
