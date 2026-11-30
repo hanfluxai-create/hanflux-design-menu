@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="/factory/shared/hx-embed.js"></script>
+<meta name="description" content="TIDEHOUSE, a fictional cliffside surf resort, ridden frame by frame as you scroll.">
+<title>TIDEHOUSE · Ocean surf resort</title>
+<meta name="theme-color" content="#041517">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.className='js';</script>
+<style>
+:root{--acc:#3FC1C9;--bgr:4,21,23;--ink:#f4f5f8;--dim:#a6a9b2;--bg:#041517;--safe-b:env(safe-area-inset-bottom,0px);--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
+body{font:400 16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,4vw,48px);mix-blend-mode:difference}
+.logo{font:700 18px/1 'Space Grotesk';letter-spacing:.32em}
+.logo i{display:inline-block;width:8px;height:8px;background:var(--acc);border-radius:50%;margin-left:6px;vertical-align:middle}
+.nav nav{display:flex;gap:26px;font:500 11px/1 'Space Grotesk';letter-spacing:.2em;text-transform:uppercase}
+.lap{position:fixed;right:clamp(18px,4vw,48px);top:50%;transform:translateY(-50%);z-index:20;display:grid;gap:14px;font:500 10px/1 'Space Grotesk';letter-spacing:.2em;color:rgba(255,255,255,.4)}
+.lap b{display:block;width:2px;height:28px;background:rgba(255,255,255,.18);margin-left:auto;position:relative;overflow:hidden}
+.lap b::after{content:"";position:absolute;inset:0;background:var(--acc);transform:scaleY(var(--p,0));transform-origin:top}
+/* film chapters */
+.ch{position:relative;background:var(--bg)}
+.pin{position:relative;height:100svh;overflow:hidden}
+.film{position:absolute;inset:0}
+.film img,.film canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.film canvas{opacity:0;transition:opacity .6s}
+.film canvas.on{opacity:1}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--bgr),.55) 0%,rgba(var(--bgr),0) 30%,rgba(var(--bgr),.1) 55%,rgba(var(--bgr),.92) 100%)}
+.copy{position:absolute;left:0;right:0;bottom:0;padding:0 22px calc(64px + var(--safe-b));z-index:2}
+.beat{position:absolute;left:22px;right:22px;bottom:calc(64px + var(--safe-b));opacity:0;transform:translate3d(0,24px,0);transition:opacity .5s,transform .8s var(--ease)}
+.beat.on{opacity:1;transform:none}
+.beat.up{transform:translate3d(0,-24px,0)}
+.k{font:600 11px/1 'Space Grotesk';letter-spacing:.3em;text-transform:uppercase;color:var(--dim);display:flex;gap:10px;align-items:center}
+.k::before{content:"";width:22px;height:1px;background:var(--acc)}
+h1,h2{font:600 clamp(40px,min(11vw,6.6svh),56px)/.98 'Space Grotesk';letter-spacing:-.045em;margin-top:14px}
+h1 em,h2 em{font-style:normal;font-weight:700;color:var(--acc)}
+.beat p{margin-top:12px;max-width:30em;color:#cfd1d8;font-size:15px}
+.num{font:700 clamp(64px,min(20vw,12svh),120px)/.9 'Space Grotesk';letter-spacing:-.06em;margin-top:10px}
+.num small{font-size:.22em;letter-spacing:.2em;color:var(--acc);margin-left:8px;font-weight:500}
+.rail{position:absolute;left:22px;right:22px;bottom:calc(26px + var(--safe-b));height:2px;background:rgba(255,255,255,.14);z-index:2}
+.rail i{position:absolute;inset:0;background:var(--acc);transform:scaleX(0);transform-origin:0 50%;will-change:transform}
+.btn{display:inline-flex;align-items:center;gap:10px;margin-top:20px;height:50px;padding:0 24px;border-radius:999px;background:var(--ink);color:#050505;font:500 13px/1 'Space Grotesk';letter-spacing:.16em;text-transform:uppercase}
+.btn i{width:8px;height:8px;border-radius:50%;background:var(--acc)}
+/* spec strip */
+.specs{padding:96px 22px;display:grid;gap:1px;background:rgba(255,255,255,.08);grid-template-columns:1fr 1fr}
+.specs div{background:var(--bg);padding:28px 18px}
+.specs b{display:block;font:700 clamp(36px,8vw,64px)/1 'Space Grotesk';letter-spacing:-.04em}
+.specs span{font:500 10px/1 'Space Grotesk';letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+footer{padding:80px 22px calc(40px + var(--safe-b));text-align:center}
+footer h2{margin:0 auto;max-width:12em}
+footer small{display:block;margin-top:40px;color:#5c5f66;font-size:12px}
+  .js .ch{height:calc(100svh + var(--len,3) * 90svh)}
+  .js .pin{position:sticky;top:0}
+.tstop{position:absolute;left:0;width:1px;height:1px;pointer-events:none}
+@media (scripting:none){.beat{position:relative;left:0;right:0;bottom:0;opacity:1;transform:none;margin-top:28px}.copy{position:relative;padding-top:60svh}}
+@media (max-width:899px){.nav nav,.lap{display:none}}
+@media (max-width:899px) and (max-height:600px){.beat p{display:none}}
+@media (min-width:900px){
+  .shade{background:linear-gradient(90deg,rgba(var(--bgr),.85) 0%,rgba(var(--bgr),.4) 38%,rgba(var(--bgr),0) 65%),linear-gradient(180deg,rgba(var(--bgr),.5) 0%,rgba(var(--bgr),0) 22%,rgba(var(--bgr),0) 72%,rgba(var(--bgr),.75) 100%)}
+  .copy{top:0;padding:0}
+  .beat{left:clamp(48px,6vw,96px);right:auto;max-width:560px;bottom:auto;top:50%;transform:translate3d(0,calc(-50% + 24px),0)}
+  .beat.on{transform:translate3d(0,-50%,0)}.beat.up{transform:translate3d(0,calc(-50% - 24px),0)}
+  h1,h2{font-size:clamp(56px,6vw,104px)}
+  .beat p{font-size:17px}
+  .rail{left:clamp(48px,6vw,96px);right:clamp(48px,6vw,96px);bottom:36px}
+  .specs{grid-template-columns:repeat(4,1fr);padding:140px clamp(48px,6vw,96px)}
+  .specs div{padding:44px 28px}
+}
+</style>
+</head>
+<body>
+<header class="nav"><a class="logo" href="#top">TIDEHOUSE<i></i></a><nav><a href="#c1">Ocean</a><a href="#c2">Surf</a><a href="#c3">Resort</a></nav></header>
+<aside class="lap" aria-hidden="true"><span>01<b></b></span><span>02<b></b></span><span>03<b></b></span></aside>
+<section class="ch" id="c1" style="--len:3" data-film="1" data-n="121" data-nd="181" data-tour="1200">
+  <i class="tstop" style="top:calc(0.125 * (100% - 100svh))" data-tour="1500"></i><i class="tstop" style="top:calc(0.375 * (100% - 100svh))" data-tour="1500"></i><i class="tstop" style="top:calc(0.625 * (100% - 100svh))" data-tour="1500"></i><i class="tstop" style="top:calc(0.875 * (100% - 100svh))" data-tour="1500"></i><div class="pin">
+    <div class="film"><img alt="" src="f/1/poster-d.webp" data-m="f/1/poster-m.webp"><canvas></canvas></div>
+    <div class="shade"></div>
+    <div class="copy"><div class="beat"><div class="k">Chapter one · The ocean</div><h1>Under the<br><em>surface.</em></h1><p>Light falls through clear water and the next set rolls overhead.</p></div><div class="beat"><div class="k">Water</div><div class="num">26<small>°C</small></div><p>Warm enough to stay in until sunset.</p></div><div class="beat"><div class="k">Reef break</div><h2>Waves with<br><em>shape.</em></h2></div><div class="beat"><div class="k">Come up</div><h2>Take a<br><em>breath.</em></h2></div></div>
+    <div class="rail"><i></i></div>
+  </div>
+</section>
+<section class="ch" id="c2" style="--len:3" data-film="2" data-n="121" data-nd="181" data-tour="1200">
+  <i class="tstop" style="top:calc(0.125 * (100% - 100svh))" data-tour="1500"></i><i class="tstop" style="top:calc(0.375 * (100% - 100svh))" data-tour="1500"></i><i class="tstop" style="top:calc(0.625 * (100% - 100svh))" data-tour="1500"></i><i class="tstop" style="top:calc(0.875 * (100% - 100svh))" data-tour="1500"></i><div class="pin">
+    <div class="film"><img alt="" src="f/2/poster-d.webp" data-m="f/2/poster-m.webp"><canvas></canvas></div>
+    <div class="shade"></div>
+    <div class="copy"><div class="beat"><div class="k">Chapter two · The surf</div><h2>Inside the<br><em>barrel.</em></h2><p>Glassy walls, golden light, spray lit from behind.</p></div><div class="beat"><div class="k">Peak season</div><div class="num">2.5<small>M SWELL</small></div></div><div class="beat"><div class="k">Guided sessions</div><h2>Every level.<br><em>Every tide.</em></h2></div><div class="beat"><div class="k">Golden hour</div><h2>Ride it<br><em>home.</em></h2></div></div>
+    <div class="rail"><i></i></div>
+  </div>
+</section>
+<section class="ch" id="c3" style="--len:3" data-film="3" data-n="121" data-nd="181" data-tour="1200">
+  <i class="tstop" style="top:calc(0.167 * (100% - 100svh))" data-tour="1500"></i><i class="tstop" style="top:calc(0.500 * (100% - 100svh))" data-tour="1500"></i><i class="tstop" style="top:calc(0.833 * (100% - 100svh))" data-tour="1500"></i><div class="pin">
+    <div class="film"><img alt="" src="f/3/poster-d.webp" data-m="f/3/poster-m.webp"><canvas></canvas></div>
+    <div class="shade"></div>
+    <div class="copy"><div class="beat"><div class="k">Chapter three · The resort</div><h2>Above the<br><em>break.</em></h2><p>Twelve villas on the cliff, each with its own pool and a view of the wave.</p></div><div class="beat"><div class="k">Villas</div><div class="num">12<small>ONLY</small></div></div><div class="beat"><div class="k">Now booking</div><h2>Stay with<br>the <em>tide.</em></h2><a class="btn" href="#stay"><i></i>Check availability</a></div></div>
+    <div class="rail"><i></i></div>
+  </div>
+</section>
+<section class="specs" data-tour aria-label="Numbers"><div><b>12</b><span>Villas</span></div><div><b>26°</b><span>Water</span></div><div><b>300</b><span>Surf days</span></div><div><b>1</b><span>Private break</span></div></section>
+<footer id="stay" data-tour><div class="k" style="justify-content:center">Season 2027</div><h2 style="margin-top:14px">The ocean is <em>waiting.</em></h2><a class="btn" href="#top"><i></i>Plan your stay</a><small>Sample site designed by Hanflux AI. Brand, people and content are fictional.</small></footer>
+<script>
+(function(){'use strict';
+var W=window,D=document;
+var portrait=W.matchMedia('(max-width: 899px) and (orientation: portrait)').matches;
+var conn=navigator.connection||{},lean=!!conn.saveData,canBmp=!!W.createImageBitmap;
+var laps=[].slice.call(D.querySelectorAll('.lap b'));
+var chs=[].slice.call(D.querySelectorAll('.ch')).map(function(el,ci){
+  var img=el.querySelector('.film img');if(portrait&&img.dataset.m)img.src=img.dataset.m;
+  var cv=el.querySelector('canvas');
+  return{el:el,ci:ci,cv:cv,ctx:cv.getContext('2d',{alpha:false}),total:portrait?121:+el.dataset.nd||121,
+    base:'f/'+el.dataset.film+'/'+(portrait?'m':'d')+'/f-',beats:[].slice.call(el.querySelectorAll('.beat')),
+    bar:el.querySelector('.rail i'),blobs:[],bmp:{},busy:{},nBusy:0,shown:-1,pos:0,p:0,raf:0,dir:1,cur:-1,top:0,span:1,loaded:false};
+});
+var AHEAD=portrait?10:12,BEHIND=5,KEEP=portrait?22:28;
+function src(c,i){var n=String(i+1);while(n.length<3)n='0'+n;return c.base+n+'.webp';}
+function decode(c,i){
+  if(i<0||i>=c.total||c.bmp[i]||c.busy[i]||!c.blobs[i]||c.nBusy>=3)return;
+  c.busy[i]=1;c.nBusy++;
+  var done=function(b){c.busy[i]=0;c.nBusy--;if(b){c.bmp[i]=b;if(!c.raf)c.raf=requestAnimationFrame(function(){settle(c);});}pump(c);};
+  if(canBmp)createImageBitmap(c.blobs[i]).then(done,function(){done(null);});
+  else{var im=new Image(),u=URL.createObjectURL(c.blobs[i]);im.onload=function(){URL.revokeObjectURL(u);done(im);};im.onerror=function(){done(null);};im.src=u;}
+}
+function pump(c){var k0=Math.round(c.pos),k;decode(c,k0);
+  for(k=1;k<=AHEAD;k++){decode(c,k0+k*c.dir);if(k<=BEHIND)decode(c,k0-k*c.dir);}
+  for(var key in c.bmp){if(Math.abs(key-k0)>KEEP){if(c.bmp[key].close)c.bmp[key].close();delete c.bmp[key];}}}
+function nearest(c,i){if(c.bmp[i])return i;for(var d=1;d<=KEEP;d++){if(c.bmp[i-d])return i-d;if(c.bmp[i+d])return i+d;}return -1;}
+function draw(c,x){var i=Math.floor(x),f=x-i,k=nearest(c,i);if(k<0)return;
+  var key=k===i?(x).toFixed(2):k+'';if(key===c.shown)return;
+  var b=c.bmp[k],w=b.width||b.naturalWidth,h=b.height||b.naturalHeight,ctx=c.ctx;
+  if(c.cv.width!==w){c.cv.width=w;c.cv.height=h;}
+  ctx.globalAlpha=1;ctx.drawImage(b,0,0,w,h);
+  var n=c.bmp[i+1];if(k===i&&n&&f>.02){ctx.globalAlpha=f;ctx.drawImage(n,0,0,w,h);ctx.globalAlpha=1;}
+  c.shown=key;if(!c.cv.classList.contains('on')){c.cv.classList.add('on');if(!W.__hxr&&W.HX&&HX.ready){W.__hxr=1;HX.ready();}}}
+function settle(c){c.raf=0;var want=c.p*(c.total-1),d=want-c.pos;if(d)c.dir=d>0?1:-1;
+  c.pos=Math.abs(d)<.01?want:c.pos+d*.16;pump(c);draw(c,c.pos===want?Math.round(want):c.pos);
+  if(c.pos!==want||c.nBusy)c.raf=requestAnimationFrame(function(){settle(c);});}
+function load(c){if(c.loaded||!c.total||!W.fetch)return;c.loaded=true;
+  var order=[],seen={},steps=lean||(W.HX&&HX.lite)?[6,3,1]:[12,6,3,1];
+  steps.forEach(function(st){for(var i=0;i<c.total;i+=st)if(!seen[i]){seen[i]=1;order.push(i);}});
+  if(!seen[c.total-1])order.push(c.total-1);
+  var at=0,live=0;(function next(){while(live<4&&at<order.length)(function(i){live++;
+    fetch(src(c,i)).then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(b){c.blobs[i]=b;if(Math.abs(i-Math.round(c.pos))<=AHEAD)pump(c);if(!c.raf)c.raf=requestAnimationFrame(function(){settle(c);});})
+    .catch(function(){}).then(function(){live--;next();});})(order[at++]);})();}
+function measure(){chs.forEach(function(c){var r=c.el.getBoundingClientRect();c.top=r.top+W.scrollY;c.span=Math.max(1,r.height-W.innerHeight);});}
+var tick=0;
+function paint(){tick=0;var vh=W.innerHeight;
+  chs.forEach(function(c){var y=W.scrollY-c.top,q=Math.min(1,Math.max(0,y/c.span));
+    if(y>-vh*2.2&&y<c.span+vh)load(c);
+    if(laps[c.ci])laps[c.ci].parentNode.style.setProperty('--p',q.toFixed(3)),laps[c.ci].style.setProperty('--p',q.toFixed(3));
+    if(q===c.p&&c.cur>=0)return;c.p=q;
+    var n=c.beats.length,i=Math.min(n-1,Math.floor(q*n+.02));
+    if(i!==c.cur){c.beats.forEach(function(b,k){b.classList.toggle('on',k===i);b.classList.toggle('up',k<i);});c.cur=i;}
+    c.bar.style.transform='scaleX('+q.toFixed(4)+')';
+    if(!c.raf)c.raf=requestAnimationFrame(function(){settle(c);});});}
+W.addEventListener('scroll',function(){if(!tick)tick=requestAnimationFrame(paint);},{passive:true});
+W.addEventListener('resize',function(){measure();chs.forEach(function(c){c.p=-1;});paint();},{passive:true});
+measure();paint();
+W.addEventListener('load',function(){measure();paint();load(chs[0]);setTimeout(function(){if(!W.__hxr&&W.HX&&HX.ready){W.__hxr=1;HX.ready();}},2500);});
+})();
+</script>
+</body>
+</html>

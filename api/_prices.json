@@ -50,6 +50,10 @@
    "name": "Open Fire",
    "tier": "flagship"
   },
+  "tidehouse": {
+   "name": "Golden Barrel",
+   "tier": "flagship"
+  },
   "particles": {
    "name": "Particle Field",
    "tier": "flagship"

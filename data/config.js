@@ -117,7 +117,7 @@ window.HX_CONFIG = {
     { id: 'food', label: 'Food and cafés', slugs: ['ember', 'comic', 'halftone', 'neon', 'pixel', 'brutal'] },
     { id: 'health', label: 'Salons, clinics, wellness', slugs: ['silk', 'glass', 'mesh', 'swiss'] },
     { id: 'property', label: 'Real estate and builders', slugs: ['estate', 'blueprint', 'wireframe'] },
-    { id: 'travel', label: 'Hotels, travel, events', slugs: ['apex', 'deco', 'flap', 'neon', 'vhs'] },
+    { id: 'travel', label: 'Hotels, travel, events', slugs: ['apex', 'tidehouse', 'deco', 'flap', 'neon', 'vhs'] },
     { id: 'tech', label: 'Tech and startups', slugs: ['particles', 'aether', 'holo', 'iso', 'bento', 'ascii', 'clay', 'mesh'] },
     { id: 'services', label: 'Services and B2B', slugs: ['swiss', 'blueprint', 'wireframe', 'kinetic', 'bento', 'iso'] },
     { id: 'learn', label: 'Schools and coaching', slugs: ['bauhaus', 'clay'] }

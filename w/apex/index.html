@@ -160,7 +160,7 @@ function draw(c,x){var i=Math.floor(x),f=x-i,k=nearest(c,i);if(k<0)return;
   var n=c.bmp[i+1];if(k===i&&n&&f>.02){ctx.globalAlpha=f;ctx.drawImage(n,0,0,w,h);ctx.globalAlpha=1;}
   c.shown=key;if(!c.cv.classList.contains('on')){c.cv.classList.add('on');if(!W.__hxr&&W.HX&&HX.ready){W.__hxr=1;HX.ready();}}}
 function settle(c){c.raf=0;var want=c.p*(c.total-1),d=want-c.pos;if(d)c.dir=d>0?1:-1;
-  c.pos=Math.abs(d)<.01?want:c.pos+d*.16;pump(c);draw(c,c.pos);
+  c.pos=Math.abs(d)<.01?want:c.pos+d*.16;pump(c);draw(c,c.pos===want?Math.round(want):c.pos);
   if(c.pos!==want||c.nBusy)c.raf=requestAnimationFrame(function(){settle(c);});}
 function load(c){if(c.loaded||!c.total||!W.fetch)return;c.loaded=true;
   var order=[],seen={},steps=lean||(W.HX&&HX.lite)?[6,3,1]:[12,6,3,1];
