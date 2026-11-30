@@ -54,6 +54,10 @@
    "name": "Golden Barrel",
    "tier": "flagship"
   },
+  "nocturne": {
+   "name": "Night Bloom",
+   "tier": "flagship"
+  },
   "particles": {
    "name": "Particle Field",
    "tier": "flagship"
