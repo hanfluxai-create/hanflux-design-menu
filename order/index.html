@@ -17,8 +17,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <script>(function(){var d=document.documentElement,c='inr';try{var q=new URLSearchParams(location.search).get('cur'),s=localStorage.getItem('hx-cur');if(q==='inr'||q==='usd'){c=q;localStorage.setItem('hx-cur',c)}else if(s==='inr'||s==='usd'){c=s}else{var g=document.cookie.match(/(?:^|;\s*)hx-cc=([A-Z]{0,2})/);if(g){c=!g[1]||g[1]==='IN'?'inr':'usd'}else{var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}c=!tz||/^Asia\/(Kolkata|Calcutta)$/.test(tz)||/-IN$/i.test(navigator.language||'')?'inr':'usd'}}}catch(e){}d.classList.add('cur-'+c);try{if((matchMedia('(pointer: coarse)').matches&&Math.min(screen.width,screen.height)<900)||innerWidth<760)d.classList.add('is-phone')}catch(e){}})()</script>
 <script>(function(){var d=document.documentElement;try{var n=Date.now(),e=[1796927399000,1799346599000],k=0;while(k<e.length&&n>=e[k])k++;d.classList.add('ps'+k,k<e.length?'has-offer':'offer-over')}catch(e){d.classList.add('ps0','has-offer')}try{var t=localStorage.getItem('hx-theme');if(t==='dark')d.classList.add('dark')}catch(e){}})()</script>
-<link rel="stylesheet" href="/factory/assets/hx/base.css?v=mx7fdxvn">
-<link rel="stylesheet" href="/factory/assets/hx/theme.css?v=mx7fdxvn">
+<link rel="stylesheet" href="/factory/assets/hx/base.css?v=mx7gplx8">
+<link rel="stylesheet" href="/factory/assets/hx/theme.css?v=mx7gplx8">
 
 <title>Order your website · Hanflux AI</title>
 <meta name="description" content="Order your website from Hanflux AI: pick your design and features, tell us about your business, pay securely and get a call within 24 hours. Live within 48 hours of payment.">
@@ -26,12 +26,12 @@
 <meta property="og:title" content="Order your website · Hanflux AI">
 <meta property="og:url" content="https://hanflux.ai/factory/order/">
 <link rel="canonical" href="https://hanflux.ai/factory/order/">
-<link rel="stylesheet" href="/factory/assets/hx/order.css?v=mx7fdxvn">
-<script defer src="/factory/data/config.js?v=mx7fdxvn"></script>
-<script defer src="/factory/data/sites.js?v=mx7fdxvn"></script>
-<script defer src="/factory/assets/hx/shell.js?v=mx7fdxvn"></script>
-<script defer src="/factory/assets/hx/lead.js?v=mx7fdxvn"></script>
-<script defer src="/factory/assets/hx/order.js?v=mx7fdxvn"></script>
+<link rel="stylesheet" href="/factory/assets/hx/order.css?v=mx7gplx8">
+<script defer src="/factory/data/config.js?v=mx7gplx8"></script>
+<script defer src="/factory/data/sites.js?v=mx7gplx8"></script>
+<script defer src="/factory/assets/hx/shell.js?v=mx7gplx8"></script>
+<script defer src="/factory/assets/hx/lead.js?v=mx7gplx8"></script>
+<script defer src="/factory/assets/hx/order.js?v=mx7gplx8"></script>
 </head>
 <body class="order">
 <a class="skip" href="#order">Skip to the order form</a>
@@ -107,13 +107,15 @@
         <div class="field full"><label for="o-biz">Business name</label><input id="o-biz" name="business" autocomplete="organization" maxlength="120" required></div>
         <div class="field full"><label for="o-what">What does your business do?</label><textarea id="o-what" name="what" maxlength="600" required placeholder="For example: a dental clinic in Indiranagar, Bengaluru. We want more appointment bookings."></textarea></div>
         <div class="field full"><label for="o-city">City and country</label><input id="o-city" name="city" autocomplete="address-level2" maxlength="80" required placeholder="Bengaluru, India"></div>
+        <details class="o-more full"><summary>Add more details <span class="opt">optional, you can skip this</span></summary><div class="o-more-in">
         <div class="field full"><label for="o-site">Current website <span class="opt">if any</span></label><input id="o-site" name="current_site" type="url" inputmode="url" maxlength="200" placeholder="https://"></div>
         <div class="field full"><label for="o-social">Instagram or Google Maps link <span class="opt">optional</span></label><input id="o-social" name="social" inputmode="url" maxlength="200"></div>
+        <div class="field full"><p class="flbl">Need anything custom? <span class="opt">optional</span></p><div class="o-chips" data-multi="custom"><button type="button" class="chip" data-v="Backend for orders or payments">Backend for orders or payments</button><button type="button" class="chip" data-v="Custom features or a portal">Custom features or a portal</button><button type="button" class="chip" data-v="AI features">AI features</button><button type="button" class="chip" data-v="Connect to my software">Connect to my software</button></div><p class="o-hint" id="o-custom-hint" hidden>Custom work is a separate custom order: we scope it on the call, price it separately and agree its timeline. The 48-hour promise covers your website.</p></div>
+        <div class="field full"><label for="o-notes">Anything else? <span class="opt">optional</span></label><textarea id="o-notes" name="notes" maxlength="1500" placeholder="Sites you like, colours, anything we should know"></textarea></div>
+        </div></details>
         <div class="field full"><p class="flbl">Do you have a logo?</p><div class="o-chips" data-radio="logo"><button type="button" class="chip" data-v="Yes">Yes</button><button type="button" class="chip" data-v="No, make one for me">No, make one for me</button><button type="button" class="chip" data-v="Not sure">Not sure</button></div><p class="o-hint" id="o-logo-hint" hidden>We added the Logo and brand kit to your order. You can remove it in step 1.</p></div>
         <div class="field full"><p class="flbl">Your web address (domain)</p><div class="o-chips" data-radio="domain"><button type="button" class="chip" data-v="I have one">I have one</button><button type="button" class="chip" data-v="I need one">I need one</button><button type="button" class="chip" data-v="Not sure">Not sure</button></div><input id="o-domain" name="domain_name" maxlength="120" placeholder="yourbusiness.com" hidden></div>
         <div class="field full"><p class="flbl">Pages you need <span class="opt">tap all that apply</span></p><div class="o-chips" data-multi="pages"><button type="button" class="chip" data-v="Home" aria-pressed="true">Home</button><button type="button" class="chip" data-v="About">About</button><button type="button" class="chip" data-v="Services">Services</button><button type="button" class="chip" data-v="Prices">Prices</button><button type="button" class="chip" data-v="Gallery">Gallery</button><button type="button" class="chip" data-v="Reviews">Reviews</button><button type="button" class="chip" data-v="Booking">Booking</button><button type="button" class="chip" data-v="Blog">Blog</button><button type="button" class="chip" data-v="Shop">Shop</button><button type="button" class="chip" data-v="Contact" aria-pressed="true">Contact</button></div></div>
-        <div class="field full"><p class="flbl">Need anything custom? <span class="opt">optional</span></p><div class="o-chips" data-multi="custom"><button type="button" class="chip" data-v="Backend for orders or payments">Backend for orders or payments</button><button type="button" class="chip" data-v="Custom features or a portal">Custom features or a portal</button><button type="button" class="chip" data-v="AI features">AI features</button><button type="button" class="chip" data-v="Connect to my software">Connect to my software</button></div><p class="o-hint" id="o-custom-hint" hidden>Custom work is a separate custom order: we scope it on the call, price it separately and agree its timeline. The 48-hour promise covers your website.</p></div>
-        <div class="field full"><label for="o-notes">Anything else? <span class="opt">optional</span></label><textarea id="o-notes" name="notes" maxlength="1500" placeholder="Sites you like, colours, anything we should know"></textarea></div>
       </div>
     </section>
 

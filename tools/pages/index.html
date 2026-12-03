@@ -16,6 +16,7 @@
 <script defer src="/factory/assets/hx/shell.js?v={{v}}"></script>
 <script defer src="/factory/assets/hx/lead.js?v={{v}}"></script>
 <script defer src="/factory/assets/hx/home.js?v={{v}}"></script>
+<script defer src="/factory/assets/hx/levels.js?v={{v}}"></script>
 </head>
 <body class="home">
 <a class="skip" href="#levels">Skip to the designs</a>
@@ -34,7 +35,9 @@
       {{levels}}
       </div>
     </nav>
+    <p class="lv-swipe" aria-hidden="true"><span class="lv-dots"></span><span class="lv-sw">Swipe to see every level <b>→</b></span></p>
     <div class="hero-in wrap hero-low">
+      <p class="custom-note"><b>Want something different?</b> We can always build a fully custom website, in the same packages and at the same price. <button class="lnk" type="button" data-open-plan data-kind="Fully custom">Ask for a custom site{{arrow_l}}</button></p>
       <div class="hero-price hero-l">
         <p class="hp-tag"><span class="hp-dot"></span>{{step_label}} · {{step_ends}}</p>
         <p class="hp-main">{{ladder_hero}}</p>
@@ -118,7 +121,7 @@
     <div class="wrap">
       <div class="sec-head">
         <div><p class="kicker rv">prices</p><h2 class="display h-lg rv" id="pricing-title">One price.<br><span class="grad-t">Fixed before we start.</span></h2></div>
-        <div class="rv pr-side"><p class="lede">Every design costs the same, hosting included. The launch price steps up on fixed dates, so the earlier you start, the less you pay.</p>{{cur_switch}}</div>
+        <div class="rv pr-side"><p class="lede">Every design costs the same, hosting included. The launch price steps up on fixed dates, so the earlier you start, the less you pay.</p><p class="custom-note pr-custom"><b>Fully custom is the same price.</b> Pick a package and we build your own design inside it. <button class="lnk" type="button" data-open-plan data-kind="Fully custom">Ask for a custom site{{arrow_l}}</button></p>{{cur_switch}}</div>
       </div>
       <div class="tiers" id="tiers">{{tiers}}</div>
       <div class="incl-all rv"><p class="kicker">included with every website</p><ul>{{included}}</ul></div>

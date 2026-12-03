@@ -307,3 +307,44 @@
 .cu-list li svg { width: 18px; height: 18px; flex: none; margin-top: 2px; stroke: var(--s-magenta); fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 900px) { .custom-card { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .custom-card { padding: 28px 16px 18px; border-radius: 20px; } .custom-card .cta .btn { flex: 1 1 100%; } .cu-list li { font-size: 14.5px; padding: 14px; } }
+
+/* ---------- funnel v2.1: living level tiles, clear buttons, custom note, thumb bar ---------- */
+.lv-pic { transform: translateZ(0); }
+.lv-pic img, .lv-pic .lv-v { transition: transform .9s var(--ease-out), opacity .6s ease; }
+.lv-pic .lv-v { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; opacity: 0; pointer-events: none; background: var(--lv-bg, #0b0d13); }
+.lv.vid-on .lv-v { opacity: 1; }
+.lv.vid-on .lv-pic img { animation: none; opacity: 0; transition: opacity .6s ease; }
+.lv-badge { position: absolute; z-index: 3; left: 8px; top: 8px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px 5px 7px; border-radius: 99px; background: rgba(255,255,255,.92); color: var(--ink); font: 600 10.5px/1 var(--font-body); letter-spacing: .01em; box-shadow: 0 2px 8px rgba(0,0,0,.18); backdrop-filter: blur(6px); }
+.lv-badge i { width: 8px; height: 8px; border-radius: 50%; background: #e5484d; box-shadow: 0 0 0 0 rgba(229,72,77,.6); animation: lv-pulse 1.8s ease-out infinite; }
+@keyframes lv-pulse { 70% { box-shadow: 0 0 0 7px rgba(229,72,77,0); } 100% { box-shadow: 0 0 0 0 rgba(229,72,77,0); } }
+.lv-go { margin-top: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 12px; background: var(--ink); color: #fff; font: 600 13.5px/1 var(--font-body); transition: background .3s, transform .3s var(--ease-out); }
+.lv-go .ic { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) {
+  .lv:hover .lv-pic img, .lv:hover .lv-pic .lv-v { transform: scale(1.07); }
+  .lv:hover .lv-go { background: var(--s-blue); transform: translateX(2px); }
+  .lv { will-change: transform; }
+}
+.lv:active { transform: scale(.985); }
+.lv-swipe { display: none; }
+@media (max-width: 860px) {
+  .lv-swipe { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 2px var(--pad) 0; font-size: 12.5px; color: var(--ink-dim); }
+  .lv-dots { display: inline-flex; gap: 6px; }
+  .lv-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--hair-2); transition: width .3s var(--ease-out), background .3s; }
+  .lv-dots i.on { width: 20px; border-radius: 4px; background: var(--ink); }
+  .lv-sw b { display: inline-block; animation: hx-nudge 1.6s ease-in-out infinite; }
+  .lv-go { min-height: 46px; }
+}
+@keyframes hx-nudge { 50% { transform: translateX(5px); } }
+.custom-note { margin: 12px auto 0; max-width: 40em; text-align: center; font-size: 14px; line-height: 1.5; color: var(--ink-2); padding: 10px 14px; border-radius: 14px; background: color-mix(in srgb, var(--s-blue) 7%, #fff); border: 1px solid color-mix(in srgb, var(--s-blue) 20%, transparent); }
+.custom-note b { color: var(--ink); }
+.custom-note .lnk { font-weight: 600; min-height: 32px; }
+.pr-custom { margin: 14px 0 0; text-align: left; }
+/* prominent live-it buttons on design cards */
+.gc-go { margin-top: 10px; min-height: 46px; padding: 0 16px; border-radius: 12px; background: var(--ink); color: #fff; justify-content: center; align-self: flex-start; transition: background .3s, transform .3s var(--ease-out); }
+@media (hover: hover) { .gcard:hover .gc-go { background: var(--s-blue); } }
+.gcard .play-badge { background: var(--ink); color: #fff; font-weight: 650; box-shadow: 0 6px 18px -4px rgba(26,27,69,.45); }
+.gcard .play-badge i { background: var(--s-orange); }
+.gcard .play-badge i svg { fill: #1a1b45; }
+@media (prefers-reduced-motion: reduce) { .lv-badge i, .lv-sw b { animation: none; } .lv-pic .lv-v { display: none; } }
+.lv { height: 100%; } .lv-txt { flex: 1; align-content: start; } .lv-go { margin-top: auto; } .lv-txt .lv-l { margin-bottom: 8px; }
+.lv-badge { font-size: 10px; padding: 4px 8px 4px 6px; }

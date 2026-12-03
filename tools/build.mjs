@@ -95,7 +95,7 @@ const write = (rel, html) => { const p = path.join(ROOT, rel); fs.mkdirSync(path
 const tierBadge = (t) => `<span class="tier tier-${t}">${esc(kindOf(t))}</span>`;
 
 // the device frames, rendered into the page with their still posters (frames.js brings them to life)
-const PLAY = '<span class="play-badge" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></i><span class="pb-t">Tap to watch live</span><span class="pb-h">Hover to run it live</span></span>';
+const PLAY = '<span class="play-badge" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></i><span class="pb-t">Tap to open live</span><span class="pb-h">Hover to see it live</span></span>';
 // Phone status bar (time, signal, wifi, battery). Like Safari, it takes the colour at the top of the page:
 // posters/top.json holds that colour per design (written by tools/posters.py).
 const TOP = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'posters/top.json'), 'utf8')); } catch (e) { return {}; } })();
@@ -123,9 +123,10 @@ const priceNow = (t) => dual(flatNow);
 const levelsHtml = (C.levels || []).filter((l) => C.tiers[l.tier]).map((l, i) => {
   const t = C.tiers[l.tier], n = sale.filter((x) => x.tier === l.tier).length, sh = by[l.show];
   const img = sh ? `<img src="/factory/posters/${sh.slug}-m.webp" alt="" width="300" height="649" decoding="async"${i < 3 ? ' loading="eager"' + (i === 0 ? ' fetchpriority="high"' : '') : ' loading="lazy"'}>` : '';
+  const vid = sh && fs.existsSync(path.join(ROOT, 'posters/lv', sh.slug + '.mp4')) ? `<video class="lv-v" muted loop playsinline preload="none" tabindex="-1" data-src="/factory/posters/lv/${sh.slug}.mp4"></video>` : '';
   return `<a class="lv lv-${l.tier}" href="/factory/websites/?tier=${l.tier}" data-lv-slug="${sh ? sh.slug : ''}" style="--accent:${sh ? sh.accent : '#1587bd'};--lv-bg:${sh ? (TOP[sh.slug] || sh.bg || '#0b0d13') : '#0b0d13'}">
-        <span class="lv-pic" aria-hidden="true">${img}</span>
-        <span class="lv-txt"><span class="lv-k mono">${pad(i + 1)} · ${n} ${n === 1 ? 'design' : 'designs'}</span><b class="lv-n">${esc(t.name)}</b><span class="lv-l">${esc(l.line)}</span></span>
+        <span class="lv-pic" aria-hidden="true">${img}${vid}<span class="lv-badge"><i></i>Live site</span></span>
+        <span class="lv-txt"><span class="lv-k mono">${pad(i + 1)} · ${n} ${n === 1 ? 'design' : 'designs'}</span><b class="lv-n">${esc(t.name)}</b><span class="lv-l">${esc(l.line)}</span><span class="lv-go">${n === 1 ? 'See it' : 'See designs'}${ARROW}</span></span>
       </a>`;
 }).join('\n      ');
 const bizChips = C.biz.map((b) => { const n = b.slugs.filter((x) => by[x] && !isEx(by[x])).length; return `<a class="chip" role="listitem" href="/factory/websites/?biz=${b.id}">${esc(b.label)} <span>${n}</span></a>`; }).join('');
@@ -135,7 +136,7 @@ const galleryHtml = GAL.map((x, i) => { const s = by[x]; return `<a class="gcard
         <span class="gc-type">${esc(s.industry)}</span>
         <b class="gc-name">${esc(s.name)}</b>
         <span class="gc-price">from ${priceNow(s.tier)} <small>· ${esc(kindOf(s.tier))}</small></span>
-        <span class="gc-go">See it live${ARROW}</span>
+        <span class="gc-go"><span class="gc-t">See it live</span>${ARROW}</span>
       </a>`; }).join('\n      ');
 const compareHtml = `<table class="cmp"><thead><tr><th scope="col"><span class="sr">What you compare</span></th><th scope="col">A typical agency</th><th scope="col">The Hanflux design factory</th></tr></thead><tbody>
   <tr><th scope="row">Price for a custom-looking site</th><td>${dual((c) => esc(C.agency[c]))}</td><td><b>${priceFromAll} flat</b></td></tr>
@@ -177,6 +178,7 @@ const workHtml = wk ? `<div class="wk-card rv">
 const TYPES = ['Shop or brand', 'Restaurant, café or bar', 'Clinic, salon or wellness', 'Hotel, travel or events', 'Tech company or startup', 'Services: law, finance, construction', 'School, coaching or NGO', 'Something else'];
 const leadTypes = TYPES.map((x) => `<option>${esc(x)}</option>`).join('');
 const FAQ = [
+  ['Can you build a fully custom website?', `Yes, always. If none of the designs fits, we build a fully custom website for you inside the same packages and at the same price: Minimal, Business, Animated, 3D or Cinematic film. You can also ask us to mix two designs or match your current brand. Tell us about your business and we send you one fixed price in writing before any work starts.`],
   ['Is it really one price for every design?', `Yes. Any design in the menu, minimal or full 3D, is ${priceFromAll} right now, hosting included. A custom design at the same level costs the same. Add-ons are extra and you choose them. You get one fixed price in writing before any work starts.`],
   ['Why does the price go up?', `These are dated launch prices. ${dual((c) => money(PR.stages[0][c], c))} until ${esc(PR.stages[0].endsLabel)}, then ${dual((c) => money(PR.stages[1][c], c))} until ${esc(PR.stages[1].endsLabel)}, then the regular ${dual((c) => money(PR.regular[c], c))} from ${esc(PR.regular.fromLabel)}. The price that applies is the one on the day you pay.`],
   ['What does hosting include?', `Fast global hosting with HTTPS, up to ${C.hosting.gb} GB of traffic and ${esc(C.hosting.requests)} requests a month: about ${esc(C.hosting.visits)} visits, more than most small businesses get. If your site grows past that, we move it to a bigger plan and pass the cost on at cost. Your domain name is separate, usually ${dual((c) => (c === 'inr' ? 'under ₹1,500' : 'under $20'))} a year, and we help you buy it in your own name.`],
@@ -229,7 +231,7 @@ const customCard = (n) => `    <article class="wcard ccard rv" data-custom="${n}
       <div class="cc-in">
         <p class="kicker">${n === 1 ? 'not seeing your style?' : 'still deciding?'}</p>
         <h2 class="display cc-t">${n === 1 ? 'Mix designs, match your brand,<br>or go fully custom.' : 'Tell us your business.<br>We pick three designs for you.'}</h2>
-        <p class="cc-p">${n === 1 ? 'The glow of one design and the layout of another, your current brand made sharper, or something nobody has seen. Same factory, same checks.' : 'Send your name, WhatsApp number and type of business. Within 24 hours you get the three designs that fit you best and a fixed price. Free.'}</p>
+        <p class="cc-p">${n === 1 ? 'The glow of one design and the layout of another, your current brand made sharper, or something nobody has seen. We can always build a fully custom website in the same packages, at the same price.' : 'Send your name, WhatsApp number and type of business. Within 24 hours you get the three designs that fit you best and a fixed price. Free.'}</p>
         <div class="wc-actions"><button class="btn btn-teal btn-sm" type="button" data-open-plan${n === 1 ? ' data-kind="Fully custom"' : ''}>${n === 1 ? 'Ask for a custom design' : 'Get my free plan'}</button><a class="btn btn-ghost btn-sm" href="https://wa.me/${C.whatsapp}?text=${encodeURIComponent(n === 1 ? 'Hi Hanflux, I would like a custom website design.' : 'Hi Hanflux, please suggest designs for my business. My business is: ')}" target="_blank" rel="noopener">WhatsApp us</a></div>
       </div>
     </article>`;

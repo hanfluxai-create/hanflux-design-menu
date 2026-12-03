@@ -455,3 +455,7 @@ html:not(.cur-usd) .c-usd, html.cur-usd .c-inr { display: none !important; }
 @keyframes hx-swipe { 0%, 100% { transform: none; } 50% { transform: translateX(8px); } }
 @media (max-width: 760px) { .swipe-hint { display: block; } }
 .coach-on::after { display: none; }
+
+/* tap targets: at least 44px tall */
+.nav-links a.nl { display: inline-flex; align-items: center; min-height: 44px; }
+.foot a { min-height: 32px; }

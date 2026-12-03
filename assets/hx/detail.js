@@ -64,13 +64,22 @@
   });
 
   // auto-scroll on/off: off makes the frames scrollable by hand
-  var tb = $('[data-tour-toggle]'), hint = $('#d-hint');
-  tb.addEventListener('click', function () {
-    var on = tb.getAttribute('aria-pressed') !== 'true';
-    tb.setAttribute('aria-pressed', on ? 'true' : 'false');
-    F.setTour(st, on);
-    F.setInteractive(st, !on);
+  var tbs = $$('[data-tour-toggle]'), hint = $('#d-hint');
+  function setTourUi(on) {
+    tbs.forEach(function (b) {
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var s = $('.tp-s', b), h = $('.tp-h', b), a = $('.tp-act', b);
+      if (s) s.textContent = on ? 'Auto-scroll: On' : 'Auto-scroll: Off';
+      if (h) h.textContent = on ? 'Tap to pause and scroll it yourself' : 'Scroll the phone with your finger. Tap to turn back on';
+      if (a) a.textContent = on ? 'Pause' : 'Resume';
+    });
     hint.lastChild.textContent = on ? 'This is the real, working site. Turn auto-scroll off to scroll it yourself, or open it full screen.' : 'Scroll inside the frame to explore. Turn auto-scroll back on any time.';
+  }
+  tbs.forEach(function (tb) {
+    tb.addEventListener('click', function () {
+      var on = tb.getAttribute('aria-pressed') !== 'true';
+      setTourUi(on); F.setTour(st, on); F.setInteractive(st, !on);
+    });
   });
 
   // a one-time nudge towards "Open full screen", once the live site is running

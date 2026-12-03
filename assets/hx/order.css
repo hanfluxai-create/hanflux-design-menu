@@ -147,3 +147,13 @@ body.order .toast { bottom: calc(88px + var(--safe-b)); }
 
 /* the order bar stays on screen the whole way: leave room under the footer so its last links can scroll clear of it */
 body.order .foot { padding-bottom: calc(92px + var(--safe-b)); }
+
+/* fewer fields up front: the optional ones fold away */
+.o-more { grid-column: 1 / -1; border: 1px solid var(--hair); border-radius: 14px; background: var(--paper-2); }
+.o-more > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; padding: 0 16px; font: 600 15px/1.2 var(--font-body); cursor: pointer; }
+.o-more > summary::-webkit-details-marker { display: none; }
+.o-more > summary::after { content: "+"; font: 400 24px/1 var(--font-body); color: var(--ink-dim); transition: transform .3s var(--ease-out); }
+.o-more[open] > summary::after { transform: rotate(45deg); }
+.o-more .opt { font-weight: 400; font-size: 12.5px; color: var(--ink-dim); }
+.o-more-in { display: grid; gap: 16px; padding: 4px 16px 18px; }
+.field input, .field select, .field textarea { font-size: 16px; }

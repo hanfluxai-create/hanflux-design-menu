@@ -41,7 +41,7 @@
 
 .d-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 410px); gap: clamp(28px, 5vw, 80px); padding-top: clamp(48px, 6vw, 88px); padding-bottom: clamp(40px, 6vw, 80px); align-items: start; }
 @media (min-width: 961px) { .d-body > .d-buy { grid-column: 2; grid-row: 1; } .d-body > .d-info { grid-column: 1; grid-row: 1; } }
-@media (max-width: 960px) { .d-body { grid-template-columns: 1fr; padding-top: 28px; } .d-buy { position: relative; top: 0; } }
+@media (max-width: 960px) { .d-body { grid-template-columns: minmax(0, 1fr); padding-top: 28px; } .d-buy { position: relative; top: 0; } }
 .block { padding: 0 0 34px; margin-bottom: 34px; border-bottom: 1px solid var(--hair); }
 .block.two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 @media (max-width: 560px) { .block.two { grid-template-columns: 1fr; } }
@@ -219,3 +219,29 @@ html.is-phone .stage.big:not(.vset) .dev-m { position: relative; width: min(330p
 }
 @keyframes hx-ring { 0% { box-shadow: 0 0 0 0 rgba(101, 48, 128, .5), 0 10px 22px -10px rgba(26,27,69,.55); } 70%, 100% { box-shadow: 0 0 0 14px rgba(101, 48, 128, 0), 0 10px 22px -10px rgba(26,27,69,.55); } }
 @media (prefers-reduced-motion: reduce) { .btn-fs { animation: none !important; } }
+
+/* the auto-scroll switch: a clear pill at the top of the phone, easy to reach and easy to turn off */
+.tourbar { display: none; }
+.tourpill { display: inline-flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 8px 8px 14px; border-radius: 999px; border: 1.5px solid var(--hair-2); background: #fff; color: var(--ink); font: inherit; text-align: left; cursor: pointer; box-shadow: var(--shadow-2); -webkit-tap-highlight-color: transparent; transition: background .25s, border-color .25s, transform .2s var(--ease-out); }
+.tourpill:active { transform: scale(.985); }
+.tp-k { position: relative; flex: none; width: 44px; height: 26px; border-radius: 99px; background: var(--s-blue); transition: background .25s; }
+.tp-k i { position: absolute; top: 3px; left: 21px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: left .25s var(--ease-out); }
+.tourpill[aria-pressed="false"] .tp-k { background: #9aa0b4; }
+.tourpill[aria-pressed="false"] .tp-k i { left: 3px; }
+.tp-l { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.tp-s { font: 650 15.5px/1.15 var(--font-display); letter-spacing: -.01em; }
+.tp-h { font-size: 12px; line-height: 1.25; color: var(--ink-dim); }
+.tp-act { flex: none; display: inline-grid; place-items: center; min-width: 78px; height: 40px; padding: 0 14px; border-radius: 99px; background: var(--ink); color: #fff; font: 600 14px/1 var(--font-body); }
+.tourpill[aria-pressed="false"] { border-color: var(--s-orange); background: #fff8f1; }
+.tourpill[aria-pressed="false"] .tp-act { background: var(--s-orange); color: #1a1b45; }
+.tourpill:focus-visible { outline: 3px solid var(--s-blue); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .tourbar { display: block; order: 0; margin: 0 0 12px; }
+  .d-studio > .stage, .d-studio > .big { order: 1; }
+  .d-acts .tog { display: none; }
+}
+/* back arrow in the sticky order bar */
+.bb-back { flex: none; width: 44px; height: 44px; margin-left: -12px; border-radius: 50%; display: grid; place-items: center; color: var(--on-inv, #fff); background: rgba(255,255,255,.14); -webkit-tap-highlight-color: transparent; }
+.bb-back svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.bb-back:active { transform: scale(.92); }
+.crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
