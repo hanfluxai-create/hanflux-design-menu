@@ -72,8 +72,10 @@ const offerVars = {
   step_label: stepLabel, step_ends: stepEnds,
   offer_note: OFFER ? esc(OFFER.note) : '', offer_ends: `${daysLeft} days`, off_max: maxPct + '%', off_num: maxPct
 };
-// currency (and phone) class on <html> before first paint, so prices never flash in the wrong currency
-const curScript = `<script>(function(){var d=document.documentElement,c='inr';try{var q=new URLSearchParams(location.search).get('cur'),s=localStorage.getItem('hx-cur');if(q==='inr'||q==='usd'){c=q;localStorage.setItem('hx-cur',c)}else if(s==='inr'||s==='usd'){c=s}else{var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}c=/^Asia\\/(Kolkata|Calcutta)$/.test(tz)||/-IN$/i.test(navigator.language||'')?'inr':'usd'}}catch(e){}d.classList.add('cur-'+c);try{if((matchMedia('(pointer: coarse)').matches&&Math.min(screen.width,screen.height)<900)||innerWidth<760)d.classList.add('is-phone')}catch(e){}})()</script>`;
+// currency (and phone) class on <html> before first paint, so prices never flash in the wrong currency.
+// Order: ?cur= in the link, then the visitor's own choice (the price toggle, kept in localStorage), then the
+// country cookie from middleware.js (IN or unknown: rupees, anywhere else: dollars), then the time zone.
+const curScript = `<script>(function(){var d=document.documentElement,c='inr';try{var q=new URLSearchParams(location.search).get('cur'),s=localStorage.getItem('hx-cur');if(q==='inr'||q==='usd'){c=q;localStorage.setItem('hx-cur',c)}else if(s==='inr'||s==='usd'){c=s}else{var g=document.cookie.match(/(?:^|;\\s*)hx-cc=([A-Z]{0,2})/);if(g){c=!g[1]||g[1]==='IN'?'inr':'usd'}else{var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}c=!tz||/^Asia\\/(Kolkata|Calcutta)$/.test(tz)||/-IN$/i.test(navigator.language||'')?'inr':'usd'}}}catch(e){}d.classList.add('cur-'+c);try{if((matchMedia('(pointer: coarse)').matches&&Math.min(screen.width,screen.height)<900)||innerWidth<760)d.classList.add('is-phone')}catch(e){}})()</script>`;
 
 const waHello = encodeURIComponent('Hi Hanflux, I saw your design menu and I would like a website for my business.');
 const partial = (name, cur) => {

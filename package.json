@@ -1,8 +1,9 @@
 {
   "name": "hanflux-design-factory",
   "private": true,
-  "description": "Static site plus three serverless functions (api/pay, api/verify, api/lead).",
+  "description": "Static site, routing middleware (currency by country) and serverless functions (api/pay, api/verify, api/lead, api/geo).",
   "dependencies": {
-    "@vercel/blob": "^2.9.0"
+    "@vercel/blob": "^2.9.0",
+    "@vercel/functions": "^3.12.1"
   }
 }
