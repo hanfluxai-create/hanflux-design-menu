@@ -119,16 +119,6 @@ const priceInline = (t) => dual((c) => ladder(c, false));
 const priceNow = (t) => dual(flatNow);
 
 // ---------- home ----------
-// the levels strip: every level of website, what it is, and a picture of one, on the first screen
-const levelsHtml = (C.levels || []).filter((l) => C.tiers[l.tier]).map((l, i) => {
-  const t = C.tiers[l.tier], n = sale.filter((x) => x.tier === l.tier).length, sh = by[l.show];
-  const img = sh ? `<img src="/factory/posters/${sh.slug}-m.webp" alt="" width="300" height="649" decoding="async"${i < 3 ? ' loading="eager"' + (i === 0 ? ' fetchpriority="high"' : '') : ' loading="lazy"'}>` : '';
-  const vid = sh && fs.existsSync(path.join(ROOT, 'posters/lv', sh.slug + '.mp4')) ? `<video class="lv-v" muted loop playsinline preload="none" tabindex="-1" data-src="/factory/posters/lv/${sh.slug}.mp4"></video>` : '';
-  return `<a class="lv lv-${l.tier}" href="/factory/websites/?tier=${l.tier}" data-lv-slug="${sh ? sh.slug : ''}" style="--accent:${sh ? sh.accent : '#1587bd'};--lv-bg:${sh ? (TOP[sh.slug] || sh.bg || '#0b0d13') : '#0b0d13'}">
-        <span class="lv-pic" aria-hidden="true">${img}${vid}<span class="lv-badge"><i></i>Live site</span></span>
-        <span class="lv-txt"><span class="lv-k mono">${pad(i + 1)} · ${n} ${n === 1 ? 'design' : 'designs'}</span><b class="lv-n">${esc(t.name)}</b><span class="lv-l">${esc(l.line)}</span><span class="lv-go">${n === 1 ? 'See it' : 'See designs'}${ARROW}</span></span>
-      </a>`;
-}).join('\n      ');
 const bizChips = C.biz.map((b) => { const n = b.slugs.filter((x) => by[x] && !isEx(by[x])).length; return `<a class="chip" role="listitem" href="/factory/websites/?biz=${b.id}">${esc(b.label)} <span>${n}</span></a>`; }).join('');
 const GAL = ['comic', 'swiss', 'brutal', 'deco', 'bento', 'estate', 'gold', 'editorial', 'silk', 'glass', 'halden', 'liquid', 'apex'].filter((x) => by[x] && !isEx(by[x]));
 const galleryHtml = GAL.map((x, i) => { const s = by[x]; return `<a class="gcard${s.tier === 'film' ? ' is-film' : ''}" href="/factory/websites/${s.slug}/" style="--accent:${s.accent}">
@@ -192,7 +182,7 @@ const FAQ = [
 ];
 const faqHtml = FAQ.map(([q, a], i) => `<details class="qa rv"${i === 0 ? ' open' : ''}><summary><span>${esc(q)}</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>${a}</p></div></details>`).join('\n');
 const customList = C.custom.map((x) => `<li>${CHECK}<span>${esc(x)}</span></li>`).join('');
-write('index.html', render(T('pages/index.html'), { services: servicesHtml, custom_list: customList, step_label: stepLabel, step_ends: stepEnds, ladder_hero: dual((c) => ladder(c)), off_week: maxPct, wa_custom: encodeURIComponent('Hi Hanflux, I have a custom project in mind: '), gallery: galleryHtml, levels: levelsHtml, biz_chips: bizChips, compare: compareHtml, checks: checksHtml, tiers: tiersHtml, included: includedHtml, addons: addonsHtml, work: workHtml, faq: faqHtml, lead_types: leadTypes, agency: dual((c) => esc(C.agency[c])) }, 'home'));
+write('index.html', render(T('pages/index.html'), { services: servicesHtml, custom_list: customList, step_label: stepLabel, step_ends: stepEnds, ladder_hero: dual((c) => ladder(c)), off_week: maxPct, wa_custom: encodeURIComponent('Hi Hanflux, I have a custom project in mind: '), gallery: galleryHtml, biz_chips: bizChips, compare: compareHtml, checks: checksHtml, tiers: tiersHtml, included: includedHtml, addons: addonsHtml, work: workHtml, faq: faqHtml, lead_types: leadTypes, agency: dual((c) => esc(C.agency[c])) }, 'home'));
 
 // ---------- websites ----------
 const legend = `<div class="lg lg-flat tabrule"><span class="lg-n">${stepLabel} · any design · hosting included · ${stepEnds}</span>${priceBlock('lg-p', 'flagship', 'flat')}</div>`;

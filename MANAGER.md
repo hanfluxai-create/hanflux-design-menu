@@ -165,13 +165,13 @@ These are essential. Before replying "done" on ANY design added or changed:
 | 27 | swiss | Swiss Minimal | essential | Mehra & Rao | Corporate law firm |
 
 ## Funnel v2 (Dec 2026, branch factory-funnel-v2)
-- Home: no intro. The first screen shows the five levels (Minimal, Business, Animated, 3D, Cinematic film) as tiles with a phone poster of a real design; each links to /factory/websites/?tier=<id>. Edit them in data/config.js `levels`.
+- Home: no intro. The first screen is the headline, a short line about the real designs, the custom-website note, the price and a "See all designs" button to /factory/websites/.
+- 3 Dec 2026: the five level tiles were removed at Chitraksh's request (low quality). The old `levels` list in data/config.js, `assets/hx/levels.js` and the short loops in `posters/lv/` were deleted so they are no longer shipped or preloaded. `?tier=` filters on /factory/websites/ still work.
 - New tier `film` for the six scroll films (apex, horologe, aether, ember, tidehouse, nocturne). They sit last in the menu and are labelled as film sites.
 - Menu order: comic, swiss, brutal, deco, bento, estate, gold first; films last. Halden (3D watch) and Driftframe (generative WebGL) added in the middle.
 - Frames: new `hover` mode. Cards play a light reel; the real site mounts only on hover or focus (desktop) and the design page runs it live after a tap. No "loading live site" label.
 - The lead inbox address and the Web3Forms key are no longer in the public config; the server sends lead emails (api/lead.js, WEB3FORMS_KEY env).
 - Currency by country: middleware.js (Vercel Routing Middleware, page requests only) reads `x-vercel-ip-country` and sets a readable `hx-cc` cookie on the page response. The inline head script picks the currency before first paint: `?cur=` link first, then the visitor's own toggle choice (localStorage `hx-cur`), then the country (IN or unknown: rupees, anywhere else: dollars), then the time zone if the cookie is missing. The order page uses the same choice. `/factory/api/geo/` shows what the server sees.
-- Level tiles (v2.1): each tile has a poster and a short muted loop recorded from the real site (posters/lv/<slug>.mp4, 240x520, about 50 to 150 KB). `assets/hx/levels.js` loads a loop only when its tile is in view, and skips it with reduced motion or data saver. To refresh a loop, record the phone embed (`/w/<slug>/?embed=1&tour=1&v=m&lite=1`) with Playwright and compress with ffmpeg (crop 240x520, crf 34).
 - Design page on phones: an "Auto-scroll: On / Pause" pill sits at the top of the phone mockup (`.tourpill`), and the sticky order bar has a back arrow.
 - Custom websites: stated near the hero, in pricing, in the custom card and as the first FAQ.
 - Order form: optional fields fold into "Add more details".

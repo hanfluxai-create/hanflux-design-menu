@@ -16,10 +16,9 @@
 <script defer src="/factory/assets/hx/shell.js?v={{v}}"></script>
 <script defer src="/factory/assets/hx/lead.js?v={{v}}"></script>
 <script defer src="/factory/assets/hx/home.js?v={{v}}"></script>
-<script defer src="/factory/assets/hx/levels.js?v={{v}}"></script>
 </head>
 <body class="home">
-<a class="skip" href="#levels">Skip to the designs</a>
+<a class="skip" href="#gallery">Skip to the designs</a>
 {{nav}}
 
 <main>
@@ -28,15 +27,7 @@
     <div class="hero-in wrap">
       <p class="kicker low hero-k">hanflux ai · the design factory</p>
       <h1 class="display hero-h" id="hero-title"><span class="ln"><span>Any website design.</span></span> <span class="ln"><span class="grad-t">One flat price. Live in 48 hours.</span></span></h1>
-      <p class="lede hero-l">Five levels, from clean and minimal to a full cinematic film. Every one is a real, working website. Tap a level to see its designs.</p>
-    </div>
-    <nav class="levels" id="levels" aria-label="Website levels">
-      <div class="lv-track">
-      {{levels}}
-      </div>
-    </nav>
-    <p class="lv-swipe" aria-hidden="true"><span class="lv-dots"></span><span class="lv-sw">Swipe to see every level <b>→</b></span></p>
-    <div class="hero-in wrap hero-low">
+      <p class="lede hero-l">{{n_sites}} real, working website designs, from clean and minimal to a full cinematic film. Browse them all and pick the one that fits.</p>
       <p class="custom-note"><b>Want something different?</b> We can always build a fully custom website, in the same packages and at the same price. <button class="lnk" type="button" data-open-plan data-kind="Fully custom">Ask for a custom site{{arrow_l}}</button></p>
       <div class="hero-price hero-l">
         <p class="hp-tag"><span class="hp-dot"></span>{{step_label}} · {{step_ends}}</p>

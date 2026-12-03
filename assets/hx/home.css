@@ -1,8 +1,7 @@
 /* Hanflux Design Menu · home */
 
-/* hero: what we do, every level of website with a picture of one, the price and one next step. On a
-   phone the levels sit on the first screen, so the offer is clear before any scrolling. */
-.hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: calc(var(--nav-h) + var(--bar-h) + clamp(10px, 2.4svh, 34px)) 0 clamp(24px, 4svh, 48px); overflow: hidden; isolation: isolate; }
+/* hero: what we do, the price and a clear next step to browse the designs. */
+.hero { position: relative; display: flex; flex-direction: column; justify-content: center; padding: calc(var(--nav-h) + var(--bar-h) + clamp(28px, 6svh, 80px)) 0 clamp(36px, 7svh, 88px); overflow: hidden; isolation: isolate; }
 .hero > .aurora { position: absolute; inset: -10% -10% 30%; z-index: -1; pointer-events: none; }
 .hero > .aurora i { position: absolute; left: 50%; top: 40%; width: min(90vw, 760px); aspect-ratio: 1; margin: calc(min(90vw, 760px) / -2) 0 0 calc(min(90vw, 760px) / -2); border-radius: 50%;
   background: radial-gradient(circle, rgba(21, 135, 189, .16), transparent 62%); animation: aur1 13s ease-in-out infinite alternate; will-change: transform; }
@@ -19,7 +18,6 @@
 .hero-k { animation-delay: .02s; } .hero-l { animation-delay: .2s; } .hero-c { animation-delay: .5s; }
 @keyframes fadeup { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 .hero .lede { max-width: 38em; margin: 0; font-size: clamp(14.5px, 1.25vw, 17px); }
-.hero-low { padding-top: 0; }
 .hero-price { margin-top: clamp(10px, 1.6svh, 18px); display: grid; justify-items: center; gap: 4px; }
 .hp-tag { margin: 0; }
 .hp-main { margin: 0; display: flex; align-items: baseline; gap: 10px; color: var(--ink); }
@@ -30,39 +28,6 @@
 .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .hero .cta { justify-content: center; margin-top: clamp(12px, 2svh, 24px); }
 
-/* the levels: five tiles, each a phone screen of a real design that slowly scrolls by itself */
-.levels { width: 100%; max-width: calc(var(--maxw) + var(--pad) * 2); margin: clamp(14px, 2.6svh, 30px) auto 0; padding: 0 var(--pad); }
-.lv-track { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 18px); }
-.lv { --d: 0s; position: relative; display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; text-decoration: none; color: var(--ink);
-  background: var(--paper); border: 1px solid var(--hair); box-shadow: var(--shadow-1); isolation: isolate;
-  transform: translateY(14px); animation: lv-in .8s var(--ease-out) both; animation-delay: var(--d);
-  transition: transform .5s var(--ease-out), box-shadow .5s var(--ease-out), border-color .3s ease; -webkit-tap-highlight-color: transparent; }
-.lv:nth-child(2) { --d: .07s; } .lv:nth-child(3) { --d: .14s; } .lv:nth-child(4) { --d: .21s; } .lv:nth-child(5) { --d: .28s; }
-@keyframes lv-in { from { transform: translateY(14px); } to { transform: none; } }
-.lv-pic { position: relative; display: block; height: clamp(150px, 24svh, 250px); overflow: hidden; background: var(--lv-bg, #0b0d13); }
-.lv-pic::after { content: ""; position: absolute; inset: auto 0 0; height: 34%; background: linear-gradient(to top, rgba(0,0,0,.28), transparent); pointer-events: none; }
-.lv-pic img { position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block; transform: translate3d(0, 0, 0);
-  animation: lv-scroll 16s cubic-bezier(.45, 0, .55, 1) infinite alternate; animation-delay: calc(1.4s + var(--d) * 6); will-change: transform; backface-visibility: hidden; }
-@keyframes lv-scroll { 0%, 12% { transform: translate3d(0, 0, 0); } 88%, 100% { transform: translate3d(0, -42%, 0); } }
-.lv-txt { display: grid; gap: 4px; padding: 12px 14px 14px; text-align: left; }
-.lv-k { font: 500 10.5px/1.2 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-dim); }
-.lv-n { font: 600 clamp(17px, 1.5vw, 21px)/1.1 var(--font-display); letter-spacing: -.025em; display: flex; align-items: center; gap: 8px; }
-.lv-n::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
-.lv-l { font-size: 13px; line-height: 1.4; color: var(--ink-2); }
-.lv-film .lv-n::after { content: "film"; font: 500 9.5px/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; padding: 4px 6px; border-radius: 6px; background: var(--ink); color: #fff; }
-@media (hover: hover) {
-  .lv:hover { transform: translateY(-6px); box-shadow: var(--shadow-2); border-color: color-mix(in srgb, var(--accent) 45%, var(--hair)); }
-  .lv:hover .lv-pic img { animation-duration: 7s; }
-}
-.lv:focus-visible { outline: 2px solid var(--s-blue); outline-offset: 3px; }
-@media (max-width: 860px) {
-  .levels { padding: 0; }
-  .lv-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad); padding: 4px var(--pad) 10px; gap: 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
-  .lv-track::-webkit-scrollbar { display: none; }
-  .lv { flex: 0 0 clamp(150px, 42vw, 220px); scroll-snap-align: start; }
-  .lv-pic { height: clamp(140px, 22svh, 220px); }
-  .lv-l { font-size: 12.5px; }
-}
 @media (max-width: 640px) {
   .hero { justify-content: flex-start; padding-top: calc(var(--nav-h) + var(--bar-h) + 12px); }
   .hero h1.hero-h { font-size: clamp(28px, min(8.4vw, 4.6svh), 38px); }
@@ -74,8 +39,8 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .hero h1 .ln > span { transform: none; animation: none; }
-  .hero-k, .hero-l, .hero-c, .lv { opacity: 1; transform: none; animation: none; }
-  .lv-pic img, .hero > .aurora i { animation: none; }
+  .hero-k, .hero-l, .hero-c { opacity: 1; transform: none; animation: none; }
+  .hero > .aurora i { animation: none; }
 }
 
 .sec-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: clamp(28px, 3.6vw, 44px); }
@@ -308,34 +273,8 @@
 @media (max-width: 900px) { .custom-card { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .custom-card { padding: 28px 16px 18px; border-radius: 20px; } .custom-card .cta .btn { flex: 1 1 100%; } .cu-list li { font-size: 14.5px; padding: 14px; } }
 
-/* ---------- funnel v2.1: living level tiles, clear buttons, custom note, thumb bar ---------- */
-.lv-pic { transform: translateZ(0); }
-.lv-pic img, .lv-pic .lv-v { transition: transform .9s var(--ease-out), opacity .6s ease; }
-.lv-pic .lv-v { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; opacity: 0; pointer-events: none; background: var(--lv-bg, #0b0d13); }
-.lv.vid-on .lv-v { opacity: 1; }
-.lv.vid-on .lv-pic img { animation: none; opacity: 0; transition: opacity .6s ease; }
-.lv-badge { position: absolute; z-index: 3; left: 8px; top: 8px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px 5px 7px; border-radius: 99px; background: rgba(255,255,255,.92); color: var(--ink); font: 600 10.5px/1 var(--font-body); letter-spacing: .01em; box-shadow: 0 2px 8px rgba(0,0,0,.18); backdrop-filter: blur(6px); }
-.lv-badge i { width: 8px; height: 8px; border-radius: 50%; background: #e5484d; box-shadow: 0 0 0 0 rgba(229,72,77,.6); animation: lv-pulse 1.8s ease-out infinite; }
-@keyframes lv-pulse { 70% { box-shadow: 0 0 0 7px rgba(229,72,77,0); } 100% { box-shadow: 0 0 0 0 rgba(229,72,77,0); } }
-.lv-go { margin-top: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 12px; background: var(--ink); color: #fff; font: 600 13.5px/1 var(--font-body); transition: background .3s, transform .3s var(--ease-out); }
-.lv-go .ic { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-@media (hover: hover) {
-  .lv:hover .lv-pic img, .lv:hover .lv-pic .lv-v { transform: scale(1.07); }
-  .lv:hover .lv-go { background: var(--s-blue); transform: translateX(2px); }
-  .lv { will-change: transform; }
-}
-.lv:active { transform: scale(.985); }
-.lv-swipe { display: none; }
-@media (max-width: 860px) {
-  .lv-swipe { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 2px var(--pad) 0; font-size: 12.5px; color: var(--ink-dim); }
-  .lv-dots { display: inline-flex; gap: 6px; }
-  .lv-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--hair-2); transition: width .3s var(--ease-out), background .3s; }
-  .lv-dots i.on { width: 20px; border-radius: 4px; background: var(--ink); }
-  .lv-sw b { display: inline-block; animation: hx-nudge 1.6s ease-in-out infinite; }
-  .lv-go { min-height: 46px; }
-}
-@keyframes hx-nudge { 50% { transform: translateX(5px); } }
-.custom-note { margin: 12px auto 0; max-width: 40em; text-align: center; font-size: 14px; line-height: 1.5; color: var(--ink-2); padding: 10px 14px; border-radius: 14px; background: color-mix(in srgb, var(--s-blue) 7%, #fff); border: 1px solid color-mix(in srgb, var(--s-blue) 20%, transparent); }
+/* ---------- funnel: custom note and clear live buttons ---------- */
+.custom-note { margin: 22px auto 0; max-width: 40em; text-align: center; font-size: 14px; line-height: 1.5; color: var(--ink-2); padding: 10px 14px; border-radius: 14px; background: color-mix(in srgb, var(--s-blue) 7%, #fff); border: 1px solid color-mix(in srgb, var(--s-blue) 20%, transparent); }
 .custom-note b { color: var(--ink); }
 .custom-note .lnk { font-weight: 600; min-height: 32px; }
 .pr-custom { margin: 14px 0 0; text-align: left; }
@@ -345,6 +284,3 @@
 .gcard .play-badge { background: var(--ink); color: #fff; font-weight: 650; box-shadow: 0 6px 18px -4px rgba(26,27,69,.45); }
 .gcard .play-badge i { background: var(--s-orange); }
 .gcard .play-badge i svg { fill: #1a1b45; }
-@media (prefers-reduced-motion: reduce) { .lv-badge i, .lv-sw b { animation: none; } .lv-pic .lv-v { display: none; } }
-.lv { height: 100%; } .lv-txt { flex: 1; align-content: start; } .lv-go { margin-top: auto; } .lv-txt .lv-l { margin-bottom: 8px; }
-.lv-badge { font-size: 10px; padding: 4px 8px 4px 6px; }

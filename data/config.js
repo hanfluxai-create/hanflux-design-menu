@@ -79,15 +79,6 @@ window.HX_CONFIG = {
     film: { name: 'Cinematic film', kind: 'Film site', tag: 'Scroll film', weeks: 'Live within 48 hours',
       blurb: 'Real cinematic footage that plays frame by frame as people scroll. For brands that want to be felt.' }
   },
-  // The levels strip at the top of the home page: one short line per level and the design that shows it.
-  levels: [
-    { tier: 'essential', line: 'Clean and fast, with a contact form, WhatsApp and Google Maps.', show: 'swiss' },
-    { tier: 'growth', line: 'Pages you edit yourself, with room for booking, a blog or a shop.', show: 'brutal' },
-    { tier: 'signature', line: 'Scroll stories, animated text and illustrations.', show: 'comic' },
-    { tier: 'flagship', line: 'Immersive 3D scenes, tuned to run smoothly on phones.', show: 'estate' },
-    { tier: 'film', line: 'Real film footage that plays as people scroll.', show: 'apex' }
-  ],
-
   // In every plan, whichever design is picked.
   included: [
     'Your chosen design, rebuilt with your name, logo, colours, photos and words',
