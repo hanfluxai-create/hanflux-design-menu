@@ -11,7 +11,7 @@ Live at https://hanflux-design-menu.vercel.app: the Hanflux AI "website factory"
 - `/api/pay/` POST creates a Razorpay payment link for one order; the amount comes from `api/_prices.json` (written by the build), never from the browser. GET returns `{ ready }`. `/api/verify/` checks Razorpay's signature when a client comes back from paying. Both need `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` in the Vercel project; without them the order page places the order and says we call and send the link.
 
 ## Data
-- `data/config.js`: contacts, currencies (INR for visitors in India, USD elsewhere, switchable), launch offer (ends 31 Dec 2026, real "from 1 Jan" prices), plans with INR and USD prices, add-ons, what every plan includes, the 12 launch checks, business groups for the filters, custom orders, payment settings, our own example sites, the lead endpoint (FormSubmit).
+- `data/config.js`: contacts, currencies (INR for visitors in India, USD elsewhere, switchable), launch offer (dated steps: 10 Dec 2026, 7 Jan 2027, regular from 8 Jan 2027), plans with INR and USD prices, add-ons, what every plan includes, the 12 launch checks, business groups for the filters, custom orders, payment settings, our own example sites, the lead endpoint (FormSubmit).
 - `data/sites.js`: the designs, in menu order.
 
 ## Build, check, ship

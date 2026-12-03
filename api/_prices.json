@@ -3,18 +3,19 @@
  "upfrontPct": 100,
  "regular": {
   "inr": 80000,
-  "usd": 1110
+  "usd": 1110,
+  "fromLabel": "8 Jan 2027"
  },
  "stages": [
   {
    "id": "week",
-   "ends": 1796322599000,
+   "ends": 1796927399000,
    "inr": 40000,
    "usd": 555
   },
   {
    "id": "month",
-   "ends": 1798741799000,
+   "ends": 1799346599000,
    "inr": 60000,
    "usd": 830
   }

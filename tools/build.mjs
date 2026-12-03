@@ -38,7 +38,7 @@ const flatNow = (c) => steps((k) => money(stepVal(k, c), c));
 // the ladder: every higher step crossed out, then the price now
 const ladder = (c, full = true) => steps((k) => { const was = []; for (let j = NST; j > k; j--) { if (full || j === NST) was.push(`<s class="was">${money(stepVal(j, c), c)}</s>`); } return (was.length ? was.join(' ') + ' ' : '') + `<span class="now">${money(stepVal(k, c), c)}</span>`; });
 const stepLabel = steps((k) => (k < NST ? esc(PR.stages[k].label) : 'Regular price'));
-const stepEnds = steps((k) => (k < NST ? 'ends ' + esc(PR.stages[k].endsLabel) : 'from 1 Jan 2027'));
+const stepEnds = steps((k) => (k < NST ? 'ends ' + esc(PR.stages[k].endsLabel) : 'from ' + esc(PR.regular.fromLabel)));
 const priceFromAll = dual(flatNow);
 const curSwitch = (cls = '') => `<div class="cur-switch${cls}" role="group" aria-label="Show prices for"><button type="button" data-cur="inr">India ₹</button><button type="button" data-cur="usd">Outside India $</button></div>`;
 
@@ -111,7 +111,7 @@ const stageHtml = (s, { id = '', cls = '', eager = false, badge = false, state =
     `<div class="dev-d"><div class="d-bar"><span class="d-dots"><i></i><i></i><i></i></span><span class="d-url">${LOCK}${esc(s.domain || s.slug + '.com')}</span></div>${vp('d', 720, 450)}</div>` +
     `<div class="dev-m">${vp('m', 300, 649).replace('<div class="poster">', sbar(s) + '<div class="poster">')}<span class="isl"></span>${state ? LSTATE : ''}</div>${badge ? PLAY : ''}</div>`;
 };
-// a big price line: the price from 1 Jan above (crossed out during the launch), "from <launch price>" below
+// a big price line: the regular price above (crossed out during the launch), "from <launch price>" below
 const priceBlock = (cls, t, small = 'flat') => CURS.map((c) => `<div class="${cls} c-${c}" data-price-block><small>${small}</small>${ladder(c)}</div>`).join('');
 const priceInline = (t) => dual((c) => ladder(c, false));
 const priceNow = (t) => dual(flatNow);
@@ -136,7 +136,7 @@ const compareHtml = `<table class="cmp"><thead><tr><th scope="col"><span class="
 const checksHtml = C.checks.map((x, k) => `<li${k >= 6 ? ' class="more"' : ''}><span class="mono">${pad(k + 1)}</span>${esc(x)}</li>`).join('');
 const includedHtml = C.included.map((x) => `<li>${CHECK}<span>${esc(x)}</span></li>`).join('');
 // the price steps, as a timeline: past steps fade, the one that applies now glows
-const ladderSteps = [...PR.stages.map((x, k) => ({ k, label: x.label, when: 'until ' + x.endsLabel, v: (c) => x[c] })), { k: NST, label: 'Regular price', when: 'from 1 Jan 2027', v: (c) => PR.regular[c] }]
+const ladderSteps = [...PR.stages.map((x, k) => ({ k, label: x.label, when: 'until ' + x.endsLabel, v: (c) => x[c] })), { k: NST, label: 'Regular price', when: 'from ' + esc(PR.regular.fromLabel), v: (c) => PR.regular[c] }]
   .map((x) => `<li class="lad lad${x.k}"><span class="lad-l">${esc(x.label)}</span><b>${dual((c) => money(x.v(c), c))}</b><span class="lad-w">${esc(x.when)}</span></li>`).join('');
 const tiersHtml = `<article class="flat-card rv">
     <div class="fc-main">
@@ -167,7 +167,7 @@ const TYPES = ['Shop or brand', 'Restaurant, café or bar', 'Clinic, salon or we
 const leadTypes = TYPES.map((x) => `<option>${esc(x)}</option>`).join('');
 const FAQ = [
   ['Is it really one price for every design?', `Yes. Any design in the menu, minimal or full 3D, is ${priceFromAll} right now, hosting included. A custom design at the same level costs the same. Add-ons are extra and you choose them. You get one fixed price in writing before any work starts.`],
-  ['Why does the price go up?', `These are dated launch prices. ${dual((c) => money(PR.stages[0][c], c))} until ${esc(PR.stages[0].endsLabel)}, then ${dual((c) => money(PR.stages[1][c], c))} until ${esc(PR.stages[1].endsLabel)}, then the regular ${dual((c) => money(PR.regular[c], c))} from 1 January 2027. The price that applies is the one on the day you pay.`],
+  ['Why does the price go up?', `These are dated launch prices. ${dual((c) => money(PR.stages[0][c], c))} until ${esc(PR.stages[0].endsLabel)}, then ${dual((c) => money(PR.stages[1][c], c))} until ${esc(PR.stages[1].endsLabel)}, then the regular ${dual((c) => money(PR.regular[c], c))} from ${esc(PR.regular.fromLabel)}. The price that applies is the one on the day you pay.`],
   ['What does hosting include?', `Fast global hosting with HTTPS, up to ${C.hosting.gb} GB of traffic and ${esc(C.hosting.requests)} requests a month: about ${esc(C.hosting.visits)} visits, more than most small businesses get. If your site grows past that, we move it to a bigger plan and pass the cost on at cost. Your domain name is separate, usually ${dual((c) => (c === 'inr' ? 'under ₹1,500' : 'under $20'))} a year, and we help you buy it in your own name.`],
   ['Why is it so much cheaper than an agency?', `Agencies usually quote ${dual((c) => esc(C.agency[c]))} for a custom-designed site, because every site is built by hand and you pay for the hours. We built a design factory: AI agents do the repetitive work, such as layouts, code, image prep, first drafts and testing, and our designers do the parts that need taste and judgement. Fewer hours, same checks, lower price.`],
   ['Will my site look like the demo?', 'Same design and the same quality, with your name, colours, photos and words. Want something different? We can mix two designs, match your current brand, or make a fully custom design at the same price.'],

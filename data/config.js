@@ -34,14 +34,14 @@ window.HX_CONFIG = {
 
   // One flat price for every design (and for a custom design at the same level), hosting included.
   // Real, dated price steps: the site moves to the next price on its own when a step ends.
-  //   launch week  ₹40,000 / $555   until 3 Dec 2026
-  //   launch offer ₹60,000 / $830   until 31 Dec 2026
-  //   regular      ₹80,000 / $1,110 from 1 Jan 2027
+  //   launch week  ₹40,000 / $555   until 10 Dec 2026 (extended by 7 days)
+  //   launch offer ₹60,000 / $830   until 7 Jan 2027
+  //   regular      ₹80,000 / $1,110 from 8 Jan 2027
   pricing: {
-    regular: { inr: 80000, usd: 1110 },
+    regular: { inr: 80000, usd: 1110, fromLabel: '8 Jan 2027' },
     stages: [
-      { id: 'week', label: 'Launch week', ends: '2026-12-03T23:59:59+05:30', endsLabel: '3 Dec', inr: 40000, usd: 555 },
-      { id: 'month', label: 'Launch offer', ends: '2026-12-31T23:59:59+05:30', endsLabel: '31 Dec', inr: 60000, usd: 830 }
+      { id: 'week', label: 'Launch week', ends: '2026-12-10T23:59:59+05:30', endsLabel: '10 Dec', inr: 40000, usd: 555 },
+      { id: 'month', label: 'Launch offer', ends: '2027-01-07T23:59:59+05:30', endsLabel: '7 Jan', inr: 60000, usd: 830 }
     ]
   },
   // filled in below from pricing: the step that applies right now
@@ -171,7 +171,7 @@ window.HX_CONFIG = {
   if (!st) C.stageIndex = P.stages.length;
   C.stage = st;
   C.offer = st ? { on: true, label: st.label, ends: st.ends, endsLabel: st.endsLabel,
-    note: st.label + ' price for orders paid by ' + st.endsLabel + '. Then the price moves to the next step on its own, up to ' + C.currencies.inr.symbol + P.regular.inr.toLocaleString('en-IN') + ' / $' + P.regular.usd.toLocaleString('en-US') + ' from 1 January 2027.' } : { on: false };
+    note: st.label + ' price for orders paid by ' + st.endsLabel + '. Then the price moves to the next step on its own, up to ' + C.currencies.inr.symbol + P.regular.inr.toLocaleString('en-IN') + ' / $' + P.regular.usd.toLocaleString('en-US') + ' from ' + P.regular.fromLabel + '.' } : { on: false };
   ['inr', 'usd'].forEach(function (c) {
     Object.keys(C.tiers).forEach(function (t) { C.tiers[t][c] = { from: st ? st[c] : P.regular[c], was: P.regular[c] }; });
   });

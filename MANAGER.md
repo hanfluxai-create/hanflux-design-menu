@@ -2,7 +2,7 @@
 
 You look after https://hanflux.ai/factory, the Hanflux Design Factory sales site. hanflux.ai proxies /factory/* to this project (rewrites in the hanflux-ai-portfolio repo's vercel.json). Every URL in this repo carries the /factory prefix and this project's vercel.json maps /factory/* back to the files. Old hanflux-design-menu.vercel.app page links redirect to hanflux.ai/factory.
 
-Pricing (Nov 2026): one flat price for every design, hosting included, in dated steps (`pricing` in data/config.js): ₹40,000 / $555 until 3 Dec, ₹60,000 / $830 until 31 Dec, ₹80,000 / $1,110 from 1 Jan 2027. The head script sets html.ps0/ps1/ps2 so static pages switch on their own. Add-ons have a setup fee plus a monthly fee (`mo`).
+Pricing (Nov 2026): one flat price for every design, hosting included, in dated steps (`pricing` in data/config.js): ₹40,000 / $555 until 10 Dec 2026, ₹60,000 / $830 until 7 Jan 2027, ₹80,000 / $1,110 from 8 Jan 2027 (launch week extended by 7 days on 3 Dec 2026). The head script sets html.ps0/ps1/ps2 so static pages switch on their own. Add-ons have a setup fee plus a monthly fee (`mo`).
 
 Leads: every form posts from the browser to Web3Forms (emails the owner's personal inbox; key in config `lead.web3` and env WEB3FORMS_KEY) and to /factory/api/lead/, which saves each lead in the private Vercel Blob store `hanflux-factory-leads` (leads/<date>/*.json). Web3Forms' free plan refuses server-side sends, so set RESEND_API_KEY to add a server-side email fallback. FormSubmit is no longer used.
 
@@ -47,7 +47,7 @@ Older notes below say "website factory" and four plans; the flat price above rep
 - Custom orders (backends for orders, bookings or payments; custom features, dashboards, portals; AI agents, chat and voice; CRM, ERP and app connections) are scoped on a call, quoted separately and have their own timeline. They are outside the 48-hour promise.
 - Free website plan: the visitor leaves name, WhatsApp and business type; within 24 hours we WhatsApp the design that fits, the pages they need and the fixed price.
 - Prices: rupees for visitors in India (time zone Asia/Kolkata or an `-IN` language), US dollars elsewhere, switchable. Dollar prices are always higher than rupee prices. Rupees in round amounts.
-- Launch prices until 31 Dec 2026, 23:59 IST; from 1 Jan 2027 the site shows the higher "was" prices on its own.
+- Launch prices until 7 Jan 2027, 23:59 IST; from 8 Jan 2027 the site shows the regular price on its own.
 
 | Plan | What | Launch INR | From 1 Jan | Launch USD | From 1 Jan |
 |---|---|---|---|---|---|
