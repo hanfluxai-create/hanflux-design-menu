@@ -167,6 +167,7 @@ These are essential. Before replying "done" on ANY design added or changed:
 ## Funnel v2 (Dec 2026, branch factory-funnel-v2)
 - Home: no intro. The first screen is the headline, a short line about the real designs, the custom-website note, the price and a "See all designs" button to /factory/websites/.
 - 3 Dec 2026: the five level tiles were removed at Chitraksh's request (low quality). The old `levels` list in data/config.js, `assets/hx/levels.js` and the short loops in `posters/lv/` were deleted so they are no longer shipped or preloaded. `?tier=` filters on /factory/websites/ still work.
+- 3 Dec 2026 (branch factory-beauty, not yet on main): home beauty pass. Phone: more space between the headline, short line and the main button; custom note and price sit below. Desktop: two-column hero with real posters (estate laptop, swiss and gold phones) and a width-filling design grid. No autoplay video on the home page.
 - New tier `film` for the six scroll films (apex, horologe, aether, ember, tidehouse, nocturne). They sit last in the menu and are labelled as film sites.
 - Menu order: comic, swiss, brutal, deco, bento, estate, gold first; films last. Halden (3D watch) and Driftframe (generative WebGL) added in the middle.
 - Frames: new `hover` mode. Cards play a light reel; the real site mounts only on hover or focus (desktop) and the design page runs it live after a tap. No "loading live site" label.

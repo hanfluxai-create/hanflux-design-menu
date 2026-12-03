@@ -25,18 +25,41 @@
   <section class="hero" aria-labelledby="hero-title">
     <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="hero-in wrap">
-      <p class="kicker low hero-k">hanflux ai · the design factory</p>
-      <h1 class="display hero-h" id="hero-title"><span class="ln"><span>Any website design.</span></span> <span class="ln"><span class="grad-t">One flat price. Live in 48 hours.</span></span></h1>
-      <p class="lede hero-l">{{n_sites}} real, working website designs, from clean and minimal to a full cinematic film. Browse them all and pick the one that fits.</p>
-      <p class="custom-note"><b>Want something different?</b> We can always build a fully custom website, in the same packages and at the same price. <button class="lnk" type="button" data-open-plan data-kind="Fully custom">Ask for a custom site{{arrow_l}}</button></p>
-      <div class="hero-price hero-l">
-        <p class="hp-tag"><span class="hp-dot"></span>{{step_label}} · {{step_ends}}</p>
-        <p class="hp-main">{{ladder_hero}}</p>
-        <p class="hp-vs">Same price for every level. Hosting included. Agencies usually quote {{agency}}. <button class="cur-link" type="button" data-cur-toggle><span class="c-inr">Outside India? See $ prices</span><span class="c-usd">In India? See ₹ prices</span></button></p>
+      <div class="hero-copy">
+        <p class="kicker low hero-k">hanflux ai · the design factory</p>
+        <h1 class="display hero-h" id="hero-title"><span class="ln"><span>Any website design.</span></span> <span class="ln"><span class="grad-t">One flat price. Live in 48 hours.</span></span></h1>
+        <p class="lede hero-l">{{n_sites}} real, working website designs, from clean and minimal to a full cinematic film. Browse them all and pick the one that fits.</p>
+        <p class="custom-note"><b>Want something different?</b> We can always build a fully custom website, in the same packages and at the same price. <button class="lnk" type="button" data-open-plan data-kind="Fully custom">Ask for a custom site{{arrow_l}}</button></p>
+        <div class="hero-price">
+          <p class="hp-tag"><span class="hp-dot"></span>{{step_label}} · {{step_ends}}</p>
+          <p class="hp-main">{{ladder_hero}}</p>
+          <p class="hp-vs">Same price for every level. Hosting included. Agencies usually quote {{agency}}. <button class="cur-link" type="button" data-cur-toggle><span class="c-inr">Outside India? See $ prices</span><span class="c-usd">In India? See ₹ prices</span></button></p>
+        </div>
+        <div class="cta hero-c">
+          <a class="btn btn-teal" href="/factory/websites/">See all {{n_sites}} designs{{arrow}}</a>
+          <button class="btn btn-ghost" type="button" data-open-plan>Get my free website plan</button>
+        </div>
       </div>
-      <div class="cta hero-c">
-        <a class="btn btn-teal" href="/factory/websites/">See all {{n_sites}} designs{{arrow}}</a>
-        <button class="btn btn-ghost" type="button" data-open-plan>Get my free website plan</button>
+      <div class="hero-stage" aria-hidden="true">
+        <div class="hs-desk">
+          <div class="hs-bar"><span class="hs-dots"><i></i><i></i><i></i></span><span class="hs-url">ruvelaresidences.in</span></div>
+          <picture>
+            <source media="(min-width: 900px)" srcset="/factory/posters/estate-d.webp">
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="720" height="450" decoding="async" loading="lazy">
+          </picture>
+        </div>
+        <div class="hs-phone hs-ph-b">
+          <picture>
+            <source media="(min-width: 900px)" srcset="/factory/posters/gold-m.webp">
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="300" height="649" decoding="async" loading="lazy">
+          </picture>
+        </div>
+        <div class="hs-phone hs-ph-a">
+          <picture>
+            <source media="(min-width: 900px)" srcset="/factory/posters/swiss-m.webp">
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="300" height="649" decoding="async" loading="lazy">
+          </picture>
+        </div>
       </div>
     </div>
   </section>
@@ -50,7 +73,7 @@
       <p class="kicker plain biz-k rv">find designs for</p>
       <div class="biz rv" role="list" aria-label="Designs by type of business">{{biz_chips}}</div>
     </div>
-    <div class="g-rail" id="g-rail" aria-label="Featured designs, swipe for more">
+    <div class="g-rail" id="g-rail" aria-label="Featured designs">
       {{gallery}}
       <a class="gcard g-all" href="/factory/websites/"><span class="ga-n num">{{n_sites}}</span><b>See all {{n_sites}} designs</b><span class="gc-go">Open the menu{{arrow}}</span></a>
     </div>
