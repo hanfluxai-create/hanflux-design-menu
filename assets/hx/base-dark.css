@@ -185,7 +185,7 @@ input, select, textarea { font: inherit; color: inherit; }
 /* footer */
 .foot { border-top: 1px solid var(--hair); padding: 56px 0 calc(40px + var(--safe-b)); color: var(--ink-dim); font-size: 14px; }
 .foot .fgrid2 { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 28px; }
-.foot h4 { font: 500 12px/1 var(--font-mono); color: var(--ink-faint); margin: 0 0 14px; letter-spacing: .04em; text-transform: lowercase; }
+.foot .fh { font: 500 12px/1 var(--font-mono); color: var(--ink-faint); margin: 0 0 14px; letter-spacing: .04em; text-transform: lowercase; }
 .foot a { display: block; padding: 5px 0; color: var(--ink-dim); transition: color .2s; }
 .foot a:hover { color: var(--ink); }
 .foot .legal { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: space-between; color: var(--ink-faint); font-size: 12.5px; }

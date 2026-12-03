@@ -39,7 +39,6 @@
     img.onerror = function () { img.remove(); };
     poster.appendChild(img);
     vp.appendChild(poster);
-    vp.appendChild(el('span', 'loading', '<i></i>loading live site'));
     vp.appendChild(el('span', 'prog'));
     return vp;
   }
@@ -195,7 +194,9 @@
     var lives = tracked.filter(function (s) { return s.__mode === 'live'; }), reels = tracked.filter(function (s) { return s.__mode === 'reel'; });
     // reels: one at a time on phones, two on bigger screens
     var rk = centred(reels, isPhone ? 0.55 : 0.4).slice(0, isPhone ? 1 : 2);
-    reels.forEach(function (s) { reel(s, rk.indexOf(s) >= 0); });
+    reels.forEach(function (s) { reel(s, rk.indexOf(s) >= 0 && !s.__mounted); });
+    // hovered stages that scrolled away let go of their live site
+    reels.forEach(function (s) { if (s.__mounted && (s.__ratio || 0) < 0.05) unmount(s); });
     // live: free anything that has left the screen, then start the closest ones one after another
     lives.forEach(function (s) { if (s.__mounted && (s.__ratio || 0) < 0.05) unmount(s); });
     var keep = centred(lives, 0.35).slice(0, MAX_LIVE);
@@ -212,9 +213,37 @@
       delay += 650;
     });
   }
-  // mode: 'auto' (live on big screens, reel on phones), 'reel' (always a reel) or 'live'
+  // mode: 'auto' (live on big screens, reel on phones), 'reel' (always a reel), 'live', or
+  // 'hover' (a light reel until someone points at it: then the real site runs; phones keep the reel
+  // and a tap opens the design page, where it runs live)
+  var hoverLive = [];
+  function hoverOn(stage) {
+    clearTimeout(stage.__hv);
+    stage.__hv = setTimeout(function () {
+      if (stage.__mounted) return;
+      while (hoverLive.length >= MAX_LIVE) unmount(hoverLive.shift());
+      reel(stage, false); hoverLive.push(stage); mount(stage);
+    }, 160);
+  }
+  function hoverOff(stage) {
+    clearTimeout(stage.__hv);
+    stage.__hv = setTimeout(function () {
+      if (!stage.__mounted) return;
+      var i = hoverLive.indexOf(stage); if (i >= 0) hoverLive.splice(i, 1);
+      unmount(stage); schedule();
+    }, 700);
+  }
   function observe(stage, mode) {
-    stage.__mode = mode === 'reel' || (mode !== 'live' && isPhone) ? 'reel' : 'live';
+    if (mode === 'hover') {
+      stage.__mode = 'reel';
+      if (!isPhone && !reduce && W.matchMedia && W.matchMedia('(hover: hover)').matches) {
+        var host = stage.closest('a, .wcard, .gcard') || stage;
+        host.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hoverOn(stage); });
+        host.addEventListener('pointerleave', function () { hoverOff(stage); });
+        host.addEventListener('focusin', function () { hoverOn(stage); });
+        host.addEventListener('focusout', function () { hoverOff(stage); });
+      }
+    } else stage.__mode = mode === 'reel' || (mode !== 'live' && isPhone) ? 'reel' : 'live';
     tracked.push(stage); io.observe(stage);
   }
   W.addEventListener('scroll', function () { lastScroll = Date.now(); if (tracked.length) schedule(); }, { passive: true });

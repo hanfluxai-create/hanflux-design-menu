@@ -14,13 +14,9 @@ window.HX_CONFIG = {
   examples: ['hanflux'],
   // Live sites that sit behind a login wall: no outside link to them, and not used as proof.
   walled: [],
-  // Every form (free plan, quote request, pop-up) also posts here through FormSubmit, so a lead is
-  // saved even when the visitor never presses send in WhatsApp. The first post sends a one-time
-  // "Activate Form" email to this inbox; until that is clicked, FormSubmit does not deliver.
-  // Every form posts to /factory/api/lead/ (saved in the private Vercel Blob lead store) and is emailed to
-  // chitrakshmayank3@gmail.com through Web3Forms (web3: its public access key; the server also has it as
-  // WEB3FORMS_KEY and emails from there if the browser could not).
-  lead: { on: true, afterSec: 60, api: '/factory/api/lead/', web3: 'da0c043a-a759-4088-b057-1267a5532613', notify: 'chitrakshmayank3@gmail.com' },
+  // Every form posts to /factory/api/lead/: saved in the private Vercel Blob lead store and emailed from the
+  // server (WEB3FORMS_KEY and the inbox address live only in the Vercel project and api/lead.js, never in this public file).
+  lead: { on: true, afterSec: 60, api: '/factory/api/lead/' },
 
   // Prices are shown in rupees to visitors in India and in US dollars to everyone else
   // (they can switch). Clients outside India always pay more than clients in India.
@@ -79,8 +75,18 @@ window.HX_CONFIG = {
     signature: { name: 'Animated', kind: 'Animated site', tag: 'Motion design', weeks: 'Live within 48 hours',
       blurb: 'Custom motion: scroll stories, animated text and illustrations that make people stop and look.' },
     flagship: { name: '3D', kind: '3D site', tag: 'Immersive 3D', weeks: 'Live within 48 hours',
-      blurb: 'Immersive 3D scenes and effects, tuned to run smoothly on phones. For launches and luxury brands.' }
+      blurb: 'Immersive 3D scenes and effects, tuned to run smoothly on phones. For launches and luxury brands.' },
+    film: { name: 'Cinematic film', kind: 'Film site', tag: 'Scroll film', weeks: 'Live within 48 hours',
+      blurb: 'Real cinematic footage that plays frame by frame as people scroll. For brands that want to be felt.' }
   },
+  // The levels strip at the top of the home page: one short line per level and the design that shows it.
+  levels: [
+    { tier: 'essential', line: 'Clean and fast, with a contact form, WhatsApp and Google Maps.', show: 'swiss' },
+    { tier: 'growth', line: 'Pages you edit yourself, with room for booking, a blog or a shop.', show: 'brutal' },
+    { tier: 'signature', line: 'Scroll stories, animated text and illustrations.', show: 'comic' },
+    { tier: 'flagship', line: 'Immersive 3D scenes, tuned to run smoothly on phones.', show: 'estate' },
+    { tier: 'film', line: 'Real film footage that plays as people scroll.', show: 'apex' }
+  ],
 
   // In every plan, whichever design is picked.
   included: [

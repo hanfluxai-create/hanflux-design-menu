@@ -163,3 +163,10 @@ These are essential. Before replying "done" on ANY design added or changed:
 | 25 | editorial | Editorial | growth | Atelier Noor | Block-printed fashion label |
 | 26 | brutal | Neo-Brutal | growth | CRUNCH CO. | D2C snack brand |
 | 27 | swiss | Swiss Minimal | essential | Mehra & Rao | Corporate law firm |
+
+## Funnel v2 (Dec 2026, branch factory-funnel-v2)
+- Home: no intro. The first screen shows the five levels (Minimal, Business, Animated, 3D, Cinematic film) as tiles with a phone poster of a real design; each links to /factory/websites/?tier=<id>. Edit them in data/config.js `levels`.
+- New tier `film` for the six scroll films (apex, horologe, aether, ember, tidehouse, nocturne). They sit last in the menu and are labelled as film sites.
+- Menu order: comic, swiss, brutal, deco, bento, estate, gold first; films last. Halden (3D watch) and Driftframe (generative WebGL) added in the middle.
+- Frames: new `hover` mode. Cards play a light reel; the real site mounts only on hover or focus (desktop) and the design page runs it live after a tap. No "loading live site" label.
+- The lead inbox address and the Web3Forms key are no longer in the public config; the server sends lead emails (api/lead.js, WEB3FORMS_KEY env).

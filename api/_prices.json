@@ -32,92 +32,111 @@
   },
   "flagship": {
    "name": "3D"
+  },
+  "film": {
+   "name": "Cinematic film"
   }
  },
  "sites": {
-  "apex": {
-   "name": "Cinematic Film",
-   "tier": "flagship"
+  "comic": {
+   "name": "Comic Book",
+   "tier": "signature"
   },
-  "horologe": {
-   "name": "Gold Movement",
-   "tier": "flagship"
+  "swiss": {
+   "name": "Swiss Minimal",
+   "tier": "essential"
   },
-  "aether": {
-   "name": "Launch Sequence",
-   "tier": "flagship"
+  "brutal": {
+   "name": "Neo-Brutal",
+   "tier": "growth"
   },
-  "ember": {
-   "name": "Open Fire",
-   "tier": "flagship"
+  "deco": {
+   "name": "Art Deco",
+   "tier": "signature"
   },
-  "tidehouse": {
-   "name": "Golden Barrel",
-   "tier": "flagship"
-  },
-  "nocturne": {
-   "name": "Night Bloom",
-   "tier": "flagship"
-  },
-  "particles": {
-   "name": "Particle Field",
-   "tier": "flagship"
-  },
-  "liquid": {
-   "name": "Liquid Chrome",
-   "tier": "flagship"
+  "bento": {
+   "name": "Bento",
+   "tier": "growth"
   },
   "estate": {
    "name": "Golden Hour",
-   "tier": "flagship"
-  },
-  "holo": {
-   "name": "Holographic",
    "tier": "flagship"
   },
   "gold": {
    "name": "Solitaire",
    "tier": "signature"
   },
-  "neon": {
-   "name": "Neon Nights",
-   "tier": "signature"
-  },
-  "glass": {
-   "name": "Glass",
+  "editorial": {
+   "name": "Editorial",
    "tier": "growth"
   },
   "silk": {
    "name": "Satin Ribbon",
    "tier": "signature"
   },
-  "vhs": {
-   "name": "Retro VHS",
+  "glass": {
+   "name": "Glass",
+   "tier": "growth"
+  },
+  "bauhaus": {
+   "name": "Bauhaus",
+   "tier": "growth"
+  },
+  "blueprint": {
+   "name": "Blueprint",
+   "tier": "growth"
+  },
+  "kinetic": {
+   "name": "Kinetic Type",
    "tier": "signature"
   },
-  "iso": {
-   "name": "Isometric",
+  "flap": {
+   "name": "Split-Flap",
+   "tier": "signature"
+  },
+  "halden": {
+   "name": "Gold Watch",
    "tier": "flagship"
   },
-  "deco": {
-   "name": "Art Deco",
+  "halftone": {
+   "name": "Halftone",
+   "tier": "growth"
+  },
+  "neon": {
+   "name": "Neon Nights",
+   "tier": "signature"
+  },
+  "clay": {
+   "name": "Clay 3D",
    "tier": "signature"
   },
   "pixel": {
    "name": "Pixel Quest",
    "tier": "signature"
   },
-  "comic": {
-   "name": "Comic Book",
-   "tier": "signature"
+  "iso": {
+   "name": "Isometric",
+   "tier": "flagship"
   },
-  "kinetic": {
-   "name": "Kinetic Type",
-   "tier": "signature"
+  "wireframe": {
+   "name": "Wireframe 3D",
+   "tier": "flagship"
   },
-  "clay": {
-   "name": "Clay 3D",
-   "tier": "signature"
+  "driftframe": {
+   "name": "Liquid Light",
+   "tier": "flagship"
+  },
+  "holo": {
+   "name": "Holographic",
+   "tier": "flagship"
+  },
+  "liquid": {
+   "name": "Liquid Chrome",
+   "tier": "flagship"
+  },
+  "particles": {
+   "name": "Particle Field",
+   "tier": "flagship"
   },
   "ascii": {
    "name": "ASCII Terminal",
@@ -127,41 +146,33 @@
    "name": "Gradient Mesh",
    "tier": "growth"
   },
-  "wireframe": {
-   "name": "Wireframe 3D",
-   "tier": "flagship"
-  },
-  "halftone": {
-   "name": "Halftone",
-   "tier": "growth"
-  },
-  "flap": {
-   "name": "Split-Flap",
+  "vhs": {
+   "name": "Retro VHS",
    "tier": "signature"
   },
-  "bauhaus": {
-   "name": "Bauhaus",
-   "tier": "growth"
+  "apex": {
+   "name": "Cinematic Film",
+   "tier": "film"
   },
-  "bento": {
-   "name": "Bento",
-   "tier": "growth"
+  "horologe": {
+   "name": "Gold Movement",
+   "tier": "film"
   },
-  "blueprint": {
-   "name": "Blueprint",
-   "tier": "growth"
+  "aether": {
+   "name": "Launch Sequence",
+   "tier": "film"
   },
-  "editorial": {
-   "name": "Editorial",
-   "tier": "growth"
+  "ember": {
+   "name": "Open Fire",
+   "tier": "film"
   },
-  "brutal": {
-   "name": "Neo-Brutal",
-   "tier": "growth"
+  "tidehouse": {
+   "name": "Golden Barrel",
+   "tier": "film"
   },
-  "swiss": {
-   "name": "Swiss Minimal",
-   "tier": "essential"
+  "nocturne": {
+   "name": "Night Bloom",
+   "tier": "film"
   }
  },
  "addons": {

@@ -8,12 +8,12 @@
   var BIZ = {}; (C.biz || []).forEach(function (b) { BIZ[b.id] = b; });
   var cards = $$('.wcard'), gcards = $$('#grid .wcard');
 
-  // frames: live on big screens, light reels on phones
+  // frames: light reels everywhere; the real site runs when someone hovers or focuses a card (a tap opens the design page)
   cards.forEach(function (card) {
     var site = by[card.getAttribute('data-slug')]; if (!site) return;
     var st = $('[data-stage]', card); if (!st) return;
     F.build(st, site, { lite: true });
-    F.observe(st, 'auto');
+    F.observe(st, 'hover');
     var mo = new MutationObserver(function () { card.classList.toggle('is-live', !!st.querySelector('.vp.live') || st.classList.contains('reel-on')); });
     mo.observe(st, { subtree: true, attributes: true, attributeFilter: ['class'] });
   });

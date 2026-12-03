@@ -29,7 +29,7 @@ const money = (n, cur) => { const c = C.currencies[cur]; return c.symbol + Math.
 // one inline price per currency; CSS shows the visitor's currency only
 const dual = (fn) => CURS.map((c) => `<span class="c-${c}">${fn(c)}</span>`).join('');
 const tierFrom = (t, c) => C.tiers[t][c].from, tierWas = (t, c) => C.tiers[t][c].was || C.tiers[t][c].from;
-const order = ['essential', 'growth', 'signature', 'flagship'];
+const order = ['essential', 'growth', 'signature', 'flagship', 'film'];
 // flat price in dated steps: one span per step, the head script shows the step that applies now (html.ps0, ps1, ...)
 const PR = C.pricing, NST = PR.stages.length;
 const stepVal = (k, c) => (k < NST ? PR.stages[k][c] : PR.regular[c]);
@@ -93,7 +93,7 @@ const write = (rel, html) => { const p = path.join(ROOT, rel); fs.mkdirSync(path
 const tierBadge = (t) => `<span class="tier tier-${t}">${esc(kindOf(t))}</span>`;
 
 // the device frames, rendered into the page with their still posters (frames.js brings them to life)
-const PLAY = '<span class="play-badge" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></i>Tap to watch live</span>';
+const PLAY = '<span class="play-badge" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></i><span class="pb-t">Tap to watch live</span><span class="pb-h">Hover to run it live</span></span>';
 // Phone status bar (time, signal, wifi, battery). Like Safari, it takes the colour at the top of the page:
 // posters/top.json holds that colour per design (written by tools/posters.py).
 const TOP = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'posters/top.json'), 'utf8')); } catch (e) { return {}; } })();
@@ -102,11 +102,11 @@ const SB_ICONS = '<i><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3.2" heig
   '<svg viewBox="0 0 16 12"><path d="M8 2.2c2.5 0 4.7.9 6.4 2.5l1.3-1.4C13.6 1.3 10.9.2 8 .2S2.4 1.3.3 3.3l1.3 1.4C3.3 3.1 5.5 2.2 8 2.2zm0 3.7c1.4 0 2.7.5 3.7 1.4l1.3-1.4C11.6 4.7 9.9 4 8 4s-3.6.7-5 1.9l1.3 1.4c1-.9 2.3-1.4 3.7-1.4zm0 3.6c.5 0 .9.2 1.3.5L8 11.8 6.7 10c.4-.3.8-.5 1.3-.5z"/></svg>' +
   '<svg viewBox="0 0 27 12"><rect x=".6" y=".6" width="22.6" height="10.8" rx="3.3" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="1.1"/><rect x="2.3" y="2.3" width="17.4" height="7.4" rx="1.9"/><path d="M24.6 4.1v3.8c.8-.3 1.4-1 1.4-1.9s-.6-1.6-1.4-1.9z" opacity=".45"/></svg></i>';
 const sbar = (s) => { const c = TOP[s.slug] || s.bg || '#0b0d13'; return `<span class="sbar${lum(c) > 0.62 ? ' lt' : ''}" style="--sb-bg:${c}" aria-hidden="true"><b>9:41</b>${SB_ICONS}</span>`; };
-const LSTATE = '<div class="lstate" aria-hidden="true"><span class="ls-wait"><i></i>Real website · loads in a moment</span><span class="ls-load"><i></i>Loading the live website<em></em></span><span class="ls-live"><i></i>Live · touch and scroll it</span></div>';
+const LSTATE = '<div class="lstate" aria-hidden="true"><span class="ls-wait"><i></i>Real website · tap it to run it live</span><span class="ls-load"><i></i>Starting the live website<em></em></span><span class="ls-live"><i></i>Live · touch and scroll it</span></div>';
 const stageHtml = (s, { id = '', cls = '', eager = false, badge = false, state = false } = {}) => {
   const lz = eager ? 'eager' : 'lazy';
   const img = (k, w, h) => `<img src="/factory/posters/${s.slug}-${k}.webp" alt="" width="${w}" height="${h}" loading="${lz}" decoding="async"${eager && k === 'd' ? ' fetchpriority="high"' : ''}>`;
-  const vp = (k, w, h) => `<div class="vp" data-k="${k}"><div class="poster"><div class="pfall"><b>${esc(s.brand)}</b></div>${img(k, w, h)}</div><span class="loading"><i></i>loading live site</span><span class="prog"></span></div>`;
+  const vp = (k, w, h) => `<div class="vp" data-k="${k}"><div class="poster"><div class="pfall"><b>${esc(s.brand)}</b></div>${img(k, w, h)}</div><span class="prog"></span></div>`;
   return `<div class="stage combo${cls}"${id ? ` id="${id}"` : ''} data-stage data-slug="${s.slug}" style="--accent:${s.accent};--frame-bg:${s.bg || '#0b0d13'}">` +
     `<div class="dev-d"><div class="d-bar"><span class="d-dots"><i></i><i></i><i></i></span><span class="d-url">${LOCK}${esc(s.domain || s.slug + '.com')}</span></div>${vp('d', 720, 450)}</div>` +
     `<div class="dev-m">${vp('m', 300, 649).replace('<div class="poster">', sbar(s) + '<div class="poster">')}<span class="isl"></span>${state ? LSTATE : ''}</div>${badge ? PLAY : ''}</div>`;
@@ -117,9 +117,18 @@ const priceInline = (t) => dual((c) => ladder(c, false));
 const priceNow = (t) => dual(flatNow);
 
 // ---------- home ----------
+// the levels strip: every level of website, what it is, and a picture of one, on the first screen
+const levelsHtml = (C.levels || []).filter((l) => C.tiers[l.tier]).map((l, i) => {
+  const t = C.tiers[l.tier], n = sale.filter((x) => x.tier === l.tier).length, sh = by[l.show];
+  const img = sh ? `<img src="/factory/posters/${sh.slug}-m.webp" alt="" width="300" height="649" decoding="async"${i < 3 ? ' loading="eager"' + (i === 0 ? ' fetchpriority="high"' : '') : ' loading="lazy"'}>` : '';
+  return `<a class="lv lv-${l.tier}" href="/factory/websites/?tier=${l.tier}" data-lv-slug="${sh ? sh.slug : ''}" style="--accent:${sh ? sh.accent : '#1587bd'};--lv-bg:${sh ? (TOP[sh.slug] || sh.bg || '#0b0d13') : '#0b0d13'}">
+        <span class="lv-pic" aria-hidden="true">${img}</span>
+        <span class="lv-txt"><span class="lv-k mono">${pad(i + 1)} · ${n} ${n === 1 ? 'design' : 'designs'}</span><b class="lv-n">${esc(t.name)}</b><span class="lv-l">${esc(l.line)}</span></span>
+      </a>`;
+}).join('\n      ');
 const bizChips = C.biz.map((b) => { const n = b.slugs.filter((x) => by[x] && !isEx(by[x])).length; return `<a class="chip" role="listitem" href="/factory/websites/?biz=${b.id}">${esc(b.label)} <span>${n}</span></a>`; }).join('');
-const GAL = ['apex', 'liquid', 'estate', 'glass', 'silk', 'comic', 'gold', 'deco', 'swiss', 'halftone', 'particles', 'neon', 'editorial'].filter((x) => by[x] && !isEx(by[x]));
-const galleryHtml = GAL.map((x, i) => { const s = by[x]; return `<a class="gcard" href="/factory/websites/${s.slug}/" style="--accent:${s.accent}" aria-label="${esc(s.name)}, a ${esc(s.industry.toLowerCase())} website, from ${esc(money(tierFrom(s.tier, 'inr'), 'inr'))}">
+const GAL = ['comic', 'swiss', 'brutal', 'deco', 'bento', 'estate', 'gold', 'editorial', 'silk', 'glass', 'halden', 'liquid', 'apex'].filter((x) => by[x] && !isEx(by[x]));
+const galleryHtml = GAL.map((x, i) => { const s = by[x]; return `<a class="gcard${s.tier === 'film' ? ' is-film' : ''}" href="/factory/websites/${s.slug}/" style="--accent:${s.accent}">
         ${stageHtml(s, { eager: i < 2, badge: true })}
         <span class="gc-type">${esc(s.industry)}</span>
         <b class="gc-name">${esc(s.name)}</b>
@@ -179,12 +188,12 @@ const FAQ = [
 ];
 const faqHtml = FAQ.map(([q, a], i) => `<details class="qa rv"${i === 0 ? ' open' : ''}><summary><span>${esc(q)}</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>${a}</p></div></details>`).join('\n');
 const customList = C.custom.map((x) => `<li>${CHECK}<span>${esc(x)}</span></li>`).join('');
-write('index.html', render(T('pages/index.html'), { services: servicesHtml, custom_list: customList, step_label: stepLabel, step_ends: stepEnds, ladder_hero: dual((c) => ladder(c)), off_week: maxPct, wa_custom: encodeURIComponent('Hi Hanflux, I have a custom project in mind: '), gallery: galleryHtml, biz_chips: bizChips, compare: compareHtml, checks: checksHtml, tiers: tiersHtml, included: includedHtml, addons: addonsHtml, work: workHtml, faq: faqHtml, lead_types: leadTypes, agency: dual((c) => esc(C.agency[c])) }, 'home'));
+write('index.html', render(T('pages/index.html'), { services: servicesHtml, custom_list: customList, step_label: stepLabel, step_ends: stepEnds, ladder_hero: dual((c) => ladder(c)), off_week: maxPct, wa_custom: encodeURIComponent('Hi Hanflux, I have a custom project in mind: '), gallery: galleryHtml, levels: levelsHtml, biz_chips: bizChips, compare: compareHtml, checks: checksHtml, tiers: tiersHtml, included: includedHtml, addons: addonsHtml, work: workHtml, faq: faqHtml, lead_types: leadTypes, agency: dual((c) => esc(C.agency[c])) }, 'home'));
 
 // ---------- websites ----------
 const legend = `<div class="lg lg-flat tabrule"><span class="lg-n">${stepLabel} · any design · hosting included · ${stepEnds}</span>${priceBlock('lg-p', 'flagship', 'flat')}</div>`;
 const bizFilters = C.biz.map((b) => `<button type="button" class="chip" data-f="b:${b.id}">${esc(b.label)}</button>`).join('');
-const tierFilters = order.slice().reverse().map((t) => `<button type="button" class="chip" data-f="t:${t}">${esc(kindOf(t))}s</button>`).join('');
+const tierFilters = order.map((t) => `<button type="button" class="chip" data-f="t:${t}">${esc(kindOf(t))}s</button>`).join('');
 const saleCard = (s, i) => `    <article class="wcard rv" id="s-${s.slug}" data-slug="${s.slug}" style="--accent:${s.accent}">
       <a class="wc-hit" href="/factory/websites/${s.slug}/" aria-label="${esc(s.name)}: watch it live and see the price"></a>
       <div class="wc-top"><span class="wc-type">${esc(s.industry)}</span>${tierBadge(s.tier)}${s.live || s.origin ? '<span class="tier built">Built by Hanflux</span>' : ''}</div>

@@ -2,28 +2,6 @@
 <html lang="en">
 <head>
 {{head}}
-<script>try{if(sessionStorage.getItem('hx-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&](nointro|embed)=/.test(location.search)||/bot|crawl|spider|lighthouse|facebookexternalhit/i.test(navigator.userAgent))document.documentElement.classList.add('no-intro')}catch(e){document.documentElement.classList.add('no-intro')}</script>
-<style>
-#hxi{position:fixed;inset:0;z-index:9999;overflow:hidden;background:#fbfbfe;background-image:radial-gradient(rgba(41,58,119,.09) 1px,transparent 1.3px);background-size:26px 26px}
-#hxi .hxi-au{position:absolute;inset:0;pointer-events:none}
-#hxi .hxi-au i{position:absolute;left:50%;top:40%;width:min(110vw,820px);aspect-ratio:1;margin:calc(min(110vw,820px)/-2) 0 0 calc(min(110vw,820px)/-2);border-radius:50%;background:radial-gradient(circle,rgba(21,135,189,.11),transparent 60%);animation:hxi-a 3s ease-in-out infinite alternate}
-#hxi .hxi-au i:nth-child(2){background:radial-gradient(circle,rgba(138,63,176,.09),transparent 60%);animation-delay:-1s;animation-duration:3.6s}
-#hxi .hxi-au i:nth-child(3){background:radial-gradient(circle,rgba(210,79,140,.07),transparent 60%);animation-delay:-2s;animation-duration:4.2s}
-@keyframes hxi-a{from{transform:translate(-12%,-4%) scale(.92)}to{transform:translate(10%,6%) scale(1.08)}}
-#hxi .hxi-mark{position:absolute;transform-origin:0 0;will-change:transform}
-#hxi .hxi-img,#hxi .hxi-neon{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-#hxi .hxi-img{opacity:0;object-fit:contain;filter:drop-shadow(0 14px 30px rgba(101,48,128,.22))}
-#hxi .hxi-neon .n{fill:none}
-#hxi .hxi-brand{position:absolute;left:0;right:0;text-align:center;pointer-events:none}
-#hxi .hxi-word{position:relative;height:30px;display:grid;place-items:center}
-#hxi .hxi-dec{font:600 26px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.2em;color:#1a1b45;white-space:pre}
-#hxi .hxi-dec i,#hxi .hxi-tag i{font-style:normal}
-#hxi .hxi-word img{position:absolute;left:50%;top:50%;width:min(56vw,236px);height:auto;transform:translate(-50%,-50%);opacity:0}
-#hxi .hxi-tag{margin:16px 0 0;min-height:14px;font:500 12.5px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.42em;text-transform:lowercase;color:#5b5f8e;white-space:pre}
-#hxi .hxi-skip{position:absolute;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));padding:9px 16px;border-radius:999px;border:1px solid rgba(26,27,69,.14);background:rgba(255,255,255,.7);color:#4a4e7c;font:500 13px/1 Inter,system-ui,sans-serif;cursor:pointer}
-html.no-intro #hxi{display:none}
-html.intro-on,html.intro-on body{overflow:hidden}
-</style>
 <title>Hanflux Design Factory · Your website, live in 48 hours, one flat price</title>
 <meta name="description" content="Pick from {{n_sites}} real, working website designs, from minimal to full 3D. One flat price for any design, hosting included, live on your domain within 48 hours. Apps, HTML emails and dashboards to order.">
 <meta property="og:title" content="Any website design, one flat price, live in 48 hours · Hanflux Design Factory">
@@ -40,32 +18,32 @@ html.intro-on,html.intro-on body{overflow:hidden}
 <script defer src="/factory/assets/hx/home.js?v={{v}}"></script>
 </head>
 <body class="home">
-{{intro}}
-<a class="skip" href="#gallery">Skip to the designs</a>
+<a class="skip" href="#levels">Skip to the designs</a>
 {{nav}}
 
 <main>
   <section class="hero" aria-labelledby="hero-title">
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="hero-in wrap">
-      <div class="hero-mark" aria-hidden="true">
-        <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="lotus-wrap"><img class="lotus" src="/factory/assets/hx/brand/lotus.webp" srcset="/factory/assets/hx/brand/lotus-300.webp 300w, /factory/assets/hx/brand/lotus.webp 510w" sizes="(max-width: 640px) 100px, 170px" width="510" height="364" alt="" fetchpriority="high"></div>
-      </div>
       <p class="kicker low hero-k">hanflux ai · the design factory</p>
-      <h1 class="display h-xl" id="hero-title"><span class="ln"><span>Any website design.</span></span> <span class="ln"><span class="grad-t">One flat price.</span></span> <span class="ln"><span>Live in 48 hours.</span></span></h1>
-      <p class="lede hero-l">Watch {{n_sites}} real, working websites, from minimal to full 3D. Pick one and we make it yours, host it and put it live on your domain.</p>
+      <h1 class="display hero-h" id="hero-title"><span class="ln"><span>Any website design.</span></span> <span class="ln"><span class="grad-t">One flat price. Live in 48 hours.</span></span></h1>
+      <p class="lede hero-l">Five levels, from clean and minimal to a full cinematic film. Every one is a real, working website. Tap a level to see its designs.</p>
+    </div>
+    <nav class="levels" id="levels" aria-label="Website levels">
+      <div class="lv-track">
+      {{levels}}
+      </div>
+    </nav>
+    <div class="hero-in wrap hero-low">
       <div class="hero-price hero-l">
         <p class="hp-tag"><span class="hp-dot"></span>{{step_label}} · {{step_ends}}</p>
         <p class="hp-main">{{ladder_hero}}</p>
-        <p class="hp-vs">Hosting included. Agencies usually quote {{agency}}. <button class="cur-link" type="button" data-cur-toggle><span class="c-inr">Outside India? See $ prices</span><span class="c-usd">In India? See ₹ prices</span></button></p>
+        <p class="hp-vs">Same price for every level. Hosting included. Agencies usually quote {{agency}}. <button class="cur-link" type="button" data-cur-toggle><span class="c-inr">Outside India? See $ prices</span><span class="c-usd">In India? See ₹ prices</span></button></p>
       </div>
       <div class="cta hero-c">
-        <a class="btn btn-teal" href="#gallery">See the designs{{arrow}}</a>
+        <a class="btn btn-teal" href="/factory/websites/">See all {{n_sites}} designs{{arrow}}</a>
         <button class="btn btn-ghost" type="button" data-open-plan>Get my free website plan</button>
       </div>
-      <ul class="ticks hero-t" aria-label="What you get">
-        <li>Same price for every design</li><li>Hosting included</li><li>Live within 48 hours</li>
-      </ul>
     </div>
   </section>
 
@@ -73,7 +51,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
     <div class="wrap">
       <div class="sec-head">
         <div><p class="kicker rv">the design menu</p><h2 class="display h-lg rv" id="gal-title">Pick a design<br><span class="grad-t">for your business.</span></h2></div>
-        <p class="lede rv">Every design here is a real, working website, not a picture. Tap one and give it a second to load: it runs live on a phone and a laptop. Every design is the same price.</p>
+        <p class="lede rv">Every design here is a real, working website, not a picture. Hover or tap one to run it live on a phone and a laptop. Every design is the same price.</p>
       </div>
       <p class="kicker plain biz-k rv">find designs for</p>
       <div class="biz rv" role="list" aria-label="Designs by type of business">{{biz_chips}}</div>

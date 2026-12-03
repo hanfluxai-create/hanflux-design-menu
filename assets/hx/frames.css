@@ -83,3 +83,7 @@
 @media (prefers-reduced-motion: reduce) { .stage.reel-on .vp .poster img { animation: none !important; } }
 /* cards that may play a reel start at the reel's first pose, so nothing jumps when it starts */
 .g-rail .stage .vp .poster img, html.is-phone .w-grid .stage .vp .poster img, html.is-phone .d-studio .stage .vp .poster img { transform: scale(1.06) translateY(1.6%); }
+
+/* the play badge says "tap" on touch screens and "hover" where there is a mouse */
+.play-badge .pb-h { display: none; }
+@media (hover: hover) and (pointer: fine) { .play-badge .pb-t { display: none; } .play-badge .pb-h { display: inline; } }

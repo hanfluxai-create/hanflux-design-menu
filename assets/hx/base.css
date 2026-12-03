@@ -9,7 +9,7 @@
 
 :root {
   --paper: #ffffff; --paper-2: #f5f6f9; --paper-3: #eceef4;
-  --ink: #1a1b45; --ink-2: #3b3e64; --ink-dim: #5c6084; --ink-faint: #8a8da8;
+  --ink: #1a1b45; --ink-2: #3b3e64; --ink-dim: #5c6084; --ink-faint: #676b8c;
   --hair: #e5e7ef; --hair-2: #d2d5e1; --hair-ink: rgba(26, 27, 69, .14);
   --s-blue: #1587bd; --s-navy: #1e4c86; --s-indigo: #293a77; --s-purple: #653080; --s-magenta: #a23e8c; --s-pink: #d75088; --s-coral: #ec7847; --s-orange: #f08522;
   --spectrum: linear-gradient(90deg, #1587bd 0%, #1e4c86 22%, #293a77 40%, #653080 55%, #a23e8c 68%, #d75088 80%, #ec7847 92%, #f88e23 100%);
@@ -244,7 +244,7 @@ button.chip:hover, a.chip:hover { border-color: var(--ink); color: var(--ink); }
 .foot .wrap { border-top: 1px solid var(--hair); padding-top: 52px; }
 .foot .fgrid2 { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 32px; }
 .foot .f-about { max-width: 30em; margin: 18px 0 0; }
-.foot h4 { font: 500 10.5px/1 var(--font-mono); color: var(--ink-faint); margin: 0 0 16px; letter-spacing: .16em; text-transform: uppercase; }
+.foot .fh { font: 500 10.5px/1 var(--font-mono); color: var(--ink-faint); margin: 0 0 16px; letter-spacing: .16em; text-transform: uppercase; }
 .foot a { display: block; padding: 5px 0; color: var(--ink-2); transition: color .2s; }
 .foot a.wordmark { display: inline-flex; padding: 0; }
 .foot a:hover { color: var(--s-blue); }

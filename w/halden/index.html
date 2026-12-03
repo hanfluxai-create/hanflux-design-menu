@@ -1,0 +1,146 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="/factory/shared/hx-embed.js"></script>
+
+<title>Halden · Watchmakers, New York</title>
+<style>
+:root{--bg:#0c0b0a;--ink:#efe8dc;--dim:#9d958a;--gold:#d8b26e;--line:rgba(239,232,220,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:"Manrope",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block}
+.serif{font-family:"Cormorant Garamond",serif;font-weight:300}
+.mono{font-family:"Manrope";font-size:11px;letter-spacing:.32em;text-transform:uppercase;font-weight:600}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:26px 44px}
+nav .l{display:flex;gap:30px} nav .r{display:flex;justify-content:flex-end;gap:22px;align-items:center}
+nav .wm{font-family:"Cormorant Garamond";font-size:30px;letter-spacing:.42em;font-weight:500;padding-left:.42em}
+nav .btn{padding:12px 22px;border:1px solid var(--line);border-radius:999px}
+nav .menu{display:flex;align-items:center;gap:10px}
+nav .menu i{display:inline-block;width:26px;height:8px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+section{position:relative;z-index:2;height:100vh;padding:0 44px}
+.s1 .h{position:absolute;left:44px;bottom:12vh;font-size:clamp(70px,9vw,168px);line-height:.86;letter-spacing:-.02em}
+.s1 .h i{color:var(--gold)}
+.s1 .h .ln{display:block;overflow:hidden;padding-bottom:.06em}.s1 .h .ln span{display:inline-block}
+.s1 .meta{position:absolute;right:44px;bottom:13vh;text-align:right}
+.s1 .meta b{display:block;font-family:"Cormorant Garamond";font-size:40px;font-weight:400;letter-spacing:0;text-transform:none;margin:10px 0 6px}
+.s1 .scroll{position:absolute;left:50%;bottom:4vh;transform:translateX(-50%);color:var(--dim)}
+.side{position:absolute;top:50%;transform:translateY(-50%);width:min(520px,40vw)}
+.side h2{font-size:clamp(48px,5vw,92px);line-height:.92;margin:18px 0 22px}
+.side h2 i{color:var(--gold)}
+.side p{color:#c3bbae;font-size:17px;line-height:1.7;max-width:420px}
+.side .spec{display:grid;grid-template-columns:1fr 1fr;gap:18px 30px;margin-top:34px;border-top:1px solid var(--line);padding-top:24px}
+.side .spec div b{display:block;font-family:"Cormorant Garamond";font-weight:400;font-size:30px;margin-top:6px}
+.s2 .side{right:6vw} .s3 .side{left:44px}
+.s4{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:12vh;text-align:center}
+.s4 h2{font-size:clamp(56px,7vw,130px);line-height:.9}
+.s4 h2 i{color:var(--gold)}
+.s4 .cta{margin-top:34px;display:inline-flex;gap:14px;align-items:center;padding:20px 34px;border-radius:999px;background:var(--gold);color:#17130c;font-weight:700;font-size:13px;letter-spacing:.24em;text-transform:uppercase}
+.s4 .fine{margin-top:26px;color:var(--dim)}
+#cur{position:fixed;z-index:50;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:1px solid rgba(239,232,220,.8);pointer-events:none;mix-blend-mode:difference}
+#cur:after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#fff}
+#ov{position:fixed;inset:0;z-index:40;background:#14120f;clip-path:inset(0 0 100% 0);display:grid;grid-template-columns:1.2fr 1fr;padding:120px 44px 60px}
+#ov .items a{display:block;font-family:"Cormorant Garamond";font-weight:300;font-size:clamp(54px,7vw,120px);line-height:1;color:var(--ink);text-decoration:none;overflow:hidden}
+#ov .items a span{display:inline-block} #ov .items a sup{font-family:Manrope;font-size:12px;letter-spacing:.2em;color:var(--gold);vertical-align:top;margin-right:18px}
+#ov .info{align-self:end;color:#c3bbae;line-height:1.9;font-size:15px}
+#wipe{position:fixed;inset:0;z-index:45;background:var(--gold);transform:translateY(100%)}
+@media (max-width:700px){
+ nav{padding:18px 20px;grid-template-columns:auto 1fr auto} nav .l,nav .btn{display:none} nav .wm{font-size:22px;text-align:center}
+ section{padding:0 22px} .s1 .h{left:22px;bottom:21vh;font-size:66px} .s1 .meta{left:22px;right:auto;text-align:left;bottom:9vh}
+ .side{width:auto;left:22px!important;right:22px!important;top:auto;bottom:8vh;transform:none} .side h2{font-size:46px} .side p{font-size:15px} .side .spec{display:none}
+ #ov{grid-template-columns:1fr;padding:110px 22px 40px} #ov .items a{font-size:58px}
+ #cur{display:none}
+}
+html.hx-embed #cur{display:none!important}
+</style></head><body>
+<canvas id="gl"></canvas>
+<nav><div class="l mono"><span>Collection</span><span>Atelier</span><span>Journal</span></div><div class="wm">HALDEN</div><div class="r mono"><span class="btn">Book a fitting</span><span class="menu" id="mbtn"><i></i>Menu</span></div></nav>
+<div id="ov"><div class="items"><a><sup>01</sup><span>Collection</span></a><a><sup>02</sup><span>Meridian 38</span></a><a><sup>03</sup><span>The Atelier</span></a><a><sup>04</sup><span>Journal</span></a><a><sup>05</sup><span>Book a fitting</span></a></div>
+ <div class="info mono" style="letter-spacing:.2em">Halden Watchmakers<br>Brooklyn, New York<br>(718) 555-0142<br>concept site</div></div>
+<div id="wipe"></div><div id="cur"></div>
+<section class="s1" data-tour="2600"><div class="h serif"><span class="ln"><span>Time, kept</span></span><span class="ln"><span><i>beautifully.</i></span></span></div>
+ <div class="meta mono">Meridian 38 · Automatic<b>18k yellow gold</b>Made in Brooklyn, New York</div><div class="scroll mono">Scroll to explore</div></section>
+<section class="s2" data-tour="2000"><div class="side"><div class="mono" style="color:var(--gold)">01 · The case</div><h2 class="serif">Thirty-eight millimeters<br>of <i>hand-finished gold.</i></h2><p>Every case is turned, brushed and polished by one watchmaker, then signed on the inside of the caseback.</p>
+ <div class="spec mono"><div>Case<b>38 mm</b></div><div>Reserve<b>72 hours</b></div><div>Water<b>50 m</b></div><div>Edition<b>Of 250</b></div></div></div></section>
+<section class="s3" data-tour="2000"><div class="side"><div class="mono" style="color:var(--gold)">02 · The dial</div><h2 class="serif">A forest green<br><i>sunburst.</i></h2><p>Brushed in a spiral by hand, so the light moves across it every time you turn your wrist.</p></div></section>
+<section class="s4" data-tour="2000"><h2 class="serif">Wear it<br><i>for a lifetime.</i></h2><div class="cta">Reserve a fitting <span>⟶</span></div><div class="fine mono">Brooklyn showroom · by appointment · concept site</div></section>
+<script>
+const FR=`precision highp float;uniform vec2 R;uniform float T;uniform float SP;uniform vec2 M;
+mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
+float sdCyl(vec3 p,float r,float h){vec2 d=abs(vec2(length(p.xy),p.z))-vec2(r,h);return min(max(d.x,d.y),0.)+length(max(d,0.));}
+float sdBox(vec3 p,vec3 b){vec3 q=abs(p)-b;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.);}
+float sdTorus(vec3 p,vec2 t){vec2 q=vec2(length(p.xy)-t.x,p.z);return length(q)-t.y;}
+float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
+float hand(vec3 p,float ang,float len,float w,float z){p.z-=z;p.xy=rot(ang)*p.xy;p.y-=len*.5-.05;return sdBox(p,vec3(w,len*.5,.006))-.004;}
+vec2 map(vec3 p){
+ float cs=sdCyl(p,.92,.16)-.04; float bez=sdTorus(p-vec3(0,0,.17),vec2(.86,.07)); float body=smin(cs,bez,.05);
+ float dialcut=sdCyl(p-vec3(0,0,.22),.8,.06); body=max(body,-dialcut);
+ vec3 q=p; q.x=abs(q.x); float lug=sdBox(q-vec3(.55,0.,-.02),vec3(.09,1.12,.07))-.03; q.y=abs(q.y); lug=sdBox(vec3(abs(p.x)-.55,abs(p.y)-1.,p.z+.02),vec3(.09,.22,.07))-.03; body=smin(body,lug,.08);
+ float crown=sdCyl((p-vec3(1.02,0,0)).zyx,.09,.07)-.015; body=min(body,crown);
+ vec2 res=vec2(body,1.);
+ float dial=sdCyl(p-vec3(0,0,.175),.8,.015); if(dial<res.x) res=vec2(dial,2.);
+ float a=atan(p.y,p.x); float sec=6.2831/12.; float aa=mod(a+sec*.5,sec)-sec*.5; vec3 ip=vec3(length(p.xy)*cos(aa),length(p.xy)*sin(aa),p.z); float idx=sdBox(ip-vec3(.66,0,.2),vec3(.08,.014,.012));
+ if(idx<res.x) res=vec2(idx,3.);
+ float hh=hand(p,-T*.02-1.2,.42,.022,.205), mm=hand(p,-T*.24-.4,.62,.016,.215), ss=hand(p,-floor(T*8.)/8.*6.2831/60.*6.,.7,.006,.225);
+ float hs=min(hh,mm); if(hs<res.x) res=vec2(hs,3.); if(ss<res.x) res=vec2(ss,4.);
+ float pin=sdCyl(p-vec3(0,0,.225),.03,.015); if(pin<res.x) res=vec2(pin,3.);
+ float strap=sdBox(vec3(p.x,abs(p.y)-1.75,p.z+.05+.08*pow(abs(p.y)-1.,2.)),vec3(.36,.6,.05))-.02; if(strap<res.x) res=vec2(strap,5.);
+ return res;}
+vec3 nrm(vec3 p){vec2 e=vec2(.0015,0);return normalize(vec3(map(p+e.xyy).x-map(p-e.xyy).x,map(p+e.yxy).x-map(p-e.yxy).x,map(p+e.yyx).x-map(p-e.yyx).x));}
+vec3 env(vec3 d){ float sweep=sin(T*.6)*1.4; vec3 c=mix(vec3(.05,.045,.04),vec3(.25,.22,.18),smoothstep(-.3,.8,d.y));
+ c+=smoothstep(.85,1.,1.-abs(d.x-sweep*.6))*vec3(1.6,1.45,1.2)*smoothstep(-.2,.6,d.y);
+ c+=smoothstep(.6,.95,d.z)*vec3(.5,.45,.38); c+=smoothstep(.9,1.,-d.x)*vec3(.6,.55,.5); return c;}
+void main(){vec2 uv=(gl_FragCoord.xy-.5*R)/R.y; float sp=SP;
+ float yaw=.35*sin(T*.25)+M.x*.15 + mix(0.,-.9,smoothstep(.15,.55,sp)) + mix(0.,.9,smoothstep(.6,.85,sp));
+ float pitch=-.15+M.y*.1+mix(0.,.25,smoothstep(.15,.55,sp));
+ float dist=mix(5.6,3.6,smoothstep(.1,.5,sp)); dist=mix(dist,1.9,smoothstep(.55,.8,sp)); dist=mix(dist,4.6,smoothstep(.85,1.,sp));
+ float m1=smoothstep(.12,.42,sp), m2=smoothstep(.5,.72,sp), m3=smoothstep(.82,.98,sp);
+ vec2 off=mix(vec2(.2,-.1),vec2(1.25,0.),m1); off=mix(off,vec2(-1.1,-.05),m2); off=mix(off,vec2(0.,-.5),m3);
+ dist=mix(5.6,3.8,m1); dist=mix(dist,2.3,m2); dist=mix(dist,6.4,m3);
+ float pa=R.y/R.x; if(pa>1.){ dist*=max(1.,.78*pa); off.x*=.35; off.y*=1.3; }
+ vec3 ro=vec3(0,0,dist); vec3 rd=normalize(vec3(uv+off*.5,-1.7));
+ ro.yz=rot(pitch)*ro.yz; rd.yz=rot(pitch)*rd.yz; ro.xz=rot(yaw)*ro.xz; rd.xz=rot(yaw)*rd.xz;
+ float t=0.; vec2 h; bool hit=false; for(int i=0;i<90;i++){h=map(ro+rd*t); if(h.x<.0015){hit=true;break;} t+=h.x*.9; if(t>12.)break;}
+ vec3 bg=mix(vec3(.03,.028,.026),vec3(.11,.095,.08),exp(-length(uv-vec2(.1,.1))*1.4)); vec3 col=bg;
+ if(hit){ vec3 p=ro+rd*t, n=nrm(p), r=reflect(rd,n); float fr=pow(1.-max(dot(n,-rd),0.),5.);
+  if(h.y<1.5||h.y>2.5&&h.y<3.5){ vec3 g=vec3(1.,.76,.42); col=env(r)*g*(.6+.4*fr)+g*.04; }
+  else if(h.y<2.5){ float a=atan(p.y,p.x); float sb=.5+.5*sin(a*240.+length(p.xy)*4.); vec3 d=vec3(.03,.12,.08)*(.7+.6*sb); float an=pow(max(dot(r,normalize(vec3(cos(T*.6),.4,1.))),0.),12.); col=d+an*vec3(.25,.55,.4)*(.5+sb)+env(r)*.05; }
+  else if(h.y<4.5){ col=vec3(.75,.12,.08)+env(r)*.2; }
+  else { float gr=fract(sin(dot(floor(p.xy*180.),vec2(12.9,78.2)))*43758.)*.06; col=vec3(.09,.05,.03)*(1.+gr)+env(r)*.06+pow(max(dot(n,normalize(vec3(.3,.6,1))),0.),20.)*.08; }
+  float ao=clamp(map(p+n*.05).x/.05,0.,1.); col*=.6+.4*ao;
+  float dof=smoothstep(.0,1.,abs(t-dist)*.6); col=mix(col,bg,dof*.0);
+ }
+ col+=vec3(1.,.8,.5)*.03*exp(-length(uv)*2.);
+ col=col/(1.+col*.25); col=pow(col,vec3(.92)); col+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9,78.2))+T)*43758.)-.5)*.02;
+ gl_FragColor=vec4(col,1.);}`;
+const c=document.getElementById('gl'), g=c.getContext('webgl',{antialias:false,preserveDrawingBuffer:true});
+function sh(t,s){const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))console.error(g.getShaderInfoLog(o));return o;}
+const pr=g.createProgram();g.attachShader(pr,sh(g.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'));g.attachShader(pr,sh(g.FRAGMENT_SHADER,FR));g.linkProgram(pr);g.useProgram(pr);
+const b=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,b);g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);
+const U=n=>g.getUniformLocation(pr,n);
+const mob=innerWidth<700, RS=(window.HX&&HX.lite)?(mob?.6:.42):(mob?.75:.5);
+let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my,ovOpen=false,ovT=-1e9,wT=-1e9;
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+document.getElementById('mbtn').onclick=()=>{ovOpen=!ovOpen;ovT=performance.now();};
+window.__wipe=()=>{wT=performance.now();};
+const ease=t=>1-Math.pow(1-Math.min(Math.max(t,0),1),4), io=t=>{t=Math.min(Math.max(t,0),1);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+const lines=[...document.querySelectorAll('.s1 .ln span')];
+function loop(now){
+ if(!window.__hxr){window.__hxr=1;requestAnimationFrame(()=>{try{window.HX&&HX.ready&&HX.ready()}catch(e){}});}
+const t=now/1000;
+ const W=Math.round(innerWidth*RS*devicePixelRatio),H=Math.round(innerHeight*RS*devicePixelRatio); if(c.width!==W||c.height!==H){c.width=W;c.height=H;}
+ const max=document.documentElement.scrollHeight-innerHeight; const sp=max>0?scrollY/max:0;
+ g.viewport(0,0,W,H); g.uniform2f(U('R'),W,H); g.uniform1f(U('T'),t+4.); g.uniform1f(U('SP'),sp); g.uniform2f(U('M'),(cx/innerWidth-.5)*2,(cy/innerHeight-.5)*2); g.drawArrays(g.TRIANGLE_STRIP,0,4);
+ // intro
+ lines.forEach((l,i)=>{const p=ease((t-.4-i*.18)/1.1); l.style.transform=`translateY(${(1-p)*105}%)`;});
+ document.querySelector('.s1 .meta').style.opacity=ease((t-1.1)/.8); document.querySelector('nav').style.opacity=ease((t-.2)/.8);
+ // sections reveal
+ document.querySelectorAll('.side,.s4 > *').forEach(el=>{const r=el.getBoundingClientRect(); const p=ease((innerHeight-r.top)/(innerHeight*.55)); el.style.opacity=p; el.style.translate=`0 ${(1-p)*50}px`;});
+ // magnetic cursor
+ let tx=mx,ty=my,sc=1; document.querySelectorAll('nav .btn,.s4 .cta,#mbtn').forEach(el=>{const r=el.getBoundingClientRect(); const ex=r.left+r.width/2,ey=r.top+r.height/2; const d=Math.hypot(mx-ex,my-ey); if(d<120){tx=ex+(mx-ex)*.35;ty=ey+(my-ey)*.35;sc=Math.max(r.width,r.height)/44*1.15; el.style.transform=`translate(${(mx-ex)*.18}px,${(my-ey)*.18}px)`;} else el.style.transform='';});
+ cx+=(tx-cx)*.16; cy+=(ty-cy)*.16; const cu=document.getElementById('cur'); cu.style.transform=`translate(${cx}px,${cy}px) scale(${sc})`;
+ // overlay menu
+ const op=io((now-ovT)/900); const v=ovOpen?op:1-op; document.getElementById('ov').style.clipPath=`inset(0 0 ${(1-v)*100}% 0)`;
+ document.querySelectorAll('#ov .items a span').forEach((s,i)=>{const q=ease(((now-ovT)/1000-.25-i*.08)/.7); s.style.transform=`translateY(${ovOpen?(1-q)*105:0}%)`;});
+ // page wipe
+ const wp=(now-wT)/1000; const w=document.getElementById('wipe'); if(wp>=0&&wp<1.4){ const y= wp<.6? (1-io(wp/.6))*100 : -io((wp-.7)/.6)*100; w.style.transform=`translateY(${y}%)`; } else w.style.transform='translateY(100%)';
+ requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+</script></body></html>
